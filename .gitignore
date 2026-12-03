@@ -1,0 +1,18 @@
+# Dataset processed - download dari Google Drive, jangan commit
+upload_bisindo/
+upload_bisindo.zip
+
+# Data dan artefak lokal
+data/
+raw_video/
+raw_video_trisha_only/
+checkpoints/
+deploy_bundle/
+deployment/deploy_bundle/
+*.pth
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store
