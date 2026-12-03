@@ -4,7 +4,7 @@
 
 ```
 deployment/
-├── app_lokal.py            # Streamlit: mode selector + webcam + TTS + debounce
+├── app_lokal.py            # Streamlit: UI Buku Lapangan + webcam + TTS + debounce
 ├── inference.py            # load .pth, softmax, fusion soft voting, Debouncer
 ├── preprocess_runtime.py   # flip kanonik, hand-crop, keypoint 126-dim, buffer 16 frame
 ├── model_arch.py           # 6 definisi model (salinan notebook Section 9-14)
@@ -34,8 +34,16 @@ deployment/
    streamlit run deployment/app_lokal.py
    ```
 
-4. Pilih **Raw Frame** / **Keypoint** / **Fusion**, pilih model, klik kamera berulang
-   sampai buffer terisi (~16 frame), lalu klik **Prediksi**.
+4. Pilih **Demo** untuk melihat tampilan tanpa kamera, MediaPipe, atau checkpoint.
+   Label dan confidence pada demo hanya data simulasi, bukan hasil inferensi.
+5. Untuk prediksi sungguhan, letakkan `deploy_bundle/`, pilih **Prediksi model**,
+   lalu pilih mode dan model. Ambil frame kamera berulang sampai buffer terisi,
+   kemudian klik **Prediksi**.
+
+UI Streamlit memakai kamera berbasis snapshot: setiap pengambilan menambah satu
+frame ke buffer. Prediksi model dijalankan manual lewat tombol **Prediksi**.
+Jika muncul error bahwa `mediapipe.solutions` tidak tersedia, pasang versi yang
+dipakai proyek dengan `python -m pip install mediapipe==0.10.9`.
 
 ## Catatan penting
 
