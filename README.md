@@ -40,9 +40,14 @@ ml-bisindo-multirepresent-keypoint-caption/
     ├── inference.py
     ├── model_arch.py
     ├── preprocess_runtime.py
-    └── frontend/
+    └── frontend/                 # mock React, prediksi masih disimulasikan
         ├── README.md
-        └── design.md
+        ├── design.md
+        ├── index.html
+        ├── package.json
+        ├── tsconfig.json
+        ├── vite.config.ts
+        └── src/
 ```
 
 Folder `deployment/deploy_bundle/` berisi bobot `.pth` dan tidak di-commit. Folder `upload_bisindo/` juga di-ignore dan harus diunduh terpisah dari Google Drive. Setelah diekstrak, strukturnya menjadi:
@@ -341,13 +346,17 @@ Source code aplikasi ada di folder `deployment/`. Detailnya ada di:
 deployment/README.md
 ```
 
-Rancangan frontend React untuk Phase 2 ada di:
+Frontend React Phase 2 sudah berupa mock di:
 
 ```text
-deployment/frontend/design.md
+deployment/frontend/
 ```
 
-Langkah singkat:
+Desain dan aturan realtime ada di `deployment/frontend/design.md`; cara menjalankan
+dan batasan mock ada di `deployment/frontend/README.md`. Prediksi di frontend masih
+disimulasikan dan tabel `/model` sengaja menampilkan `—` sampai hasil evaluasi ada.
+
+Langkah singkat Streamlit:
 
 1. Jalankan notebook Kaggle Section 17 untuk membuat `deploy_bundle/`.
 2. Download isi `/kaggle/working/deploy_bundle/` ke:
@@ -369,6 +378,19 @@ Langkah singkat:
    ```
 
 Aplikasi mendukung mode **Raw Frame**, **Keypoint**, dan **Fusion**. Bobot `.pth` dan folder `deploy_bundle/` tidak disimpan di GitHub.
+
+### Frontend React (mock)
+
+```bash
+cd deployment/frontend
+npm install
+npm run dev
+```
+
+Frontend memakai skenario lokal untuk memperlihatkan buffer 16, debounce yang reset
+saat jumlah tangan berubah, penanda `ragu`, state stale, transkrip stabil, dan tema
+kertas/malam. Belum ada backend, jadi jangan membaca angka latency atau label sebagai
+hasil model.
 
 ## Download dataset dari Google Drive
 

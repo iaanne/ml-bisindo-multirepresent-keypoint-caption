@@ -1,6 +1,9 @@
 # BISINDO — Frontend Design
 
-Status: rencana Phase 2. Belum ada kode React di `deployment/frontend/`.
+Status: mock React sudah ada di `deployment/frontend/src/`. Prediksi, landmark, dan
+latency masih disimulasikan; belum ada koneksi ke backend. Tabel `/model` sengaja
+menampilkan `—` sampai hasil evaluasi tersedia.
+
 Inference tetap di backend Python. Frontend tidak pernah memuat `.pth`.
 
 ---
@@ -183,7 +186,7 @@ Inti sesi. Satu baris per isyarat stabil, bukan tabel penuh.
   Jangan menampilkan rata-rata confidence; angka itu menyembunyikan sebaran.
 - Maksimal 50 baris dirender; sisanya di DOM dilepas.
 - `Bersihkan` memakai konfirmasi inline, bukan modal. `Ekspor CSV` mengunduh
-  waktu, label, confidence, mode, dan model yang dipakai.
+  waktu, label, jumlah, confidence, mode, dan model yang dipakai.
 
 ### 4.5 Alat ukur
 
@@ -441,42 +444,53 @@ Aturan copy: sebut masalah dan langkah berikutnya. Jangan `Error 500`, jangan
 ```text
 deployment/frontend/
 ├── index.html
-├── src/
-│   ├── main.tsx
-│   ├── app/
-│   │   ├── routes.tsx          # "/" realtime, "/model" perbandingan
-│   │   └── AppShell.tsx
-│   ├── components/
-│   │   ├── camera/
-│   │   │   ├── CameraPlate.tsx
-│   │   │   ├── HandOverlay.tsx
-│   │   │   └── BufferRule.tsx
-│   │   ├── sign/
-│   │   │   ├── CurrentEntry.tsx
-│   │   │   ├── ConfidenceRule.tsx
-│   │   │   ├── Alternatives.tsx
-│   │   │   └── SignIndex.tsx
-│   │   ├── transcript/
-│   │   │   ├── Transcript.tsx
-│   │   │   └── TranscriptRow.tsx
-│   │   ├── instrument/
-│   │   │   ├── InstrumentStrip.tsx
-│   │   │   ├── ModelBadge.tsx
-│   │   │   └── StatusDot.tsx
-│   │   ├── model/
-│   │   │   └── ModelTable.tsx
-│   │   └── settings/
-│   │       └── SettingsPopover.tsx
-│   ├── hooks/
-│   │   ├── useCamera.ts
-│   │   ├── useSignStream.ts
-│   │   └── useSession.ts
-│   ├── lib/
-│   │   ├── contract.ts         # tipe JSON di atas
-│   │   └── format.ts           # persen, waktu, detik
-│   └── styles/
-│       └── tokens.css
-└── design.md
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── design.md
+├── README.md
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── app/
+    │   ├── routes.tsx          # "/" realtime, "/model" perbandingan
+    │   └── AppShell.tsx
+    ├── components/
+    │   ├── Icons.tsx
+    │   ├── camera/
+    │   │   ├── CameraPlate.tsx
+    │   │   ├── HandOverlay.tsx
+    │   │   └── BufferRule.tsx
+    │   ├── sign/
+    │   │   ├── CurrentEntry.tsx
+    │   │   ├── ConfidenceRule.tsx
+    │   │   ├── Alternatives.tsx
+    │   │   └── SignIndex.tsx
+    │   ├── transcript/
+    │   │   ├── Transcript.tsx
+    │   │   └── TranscriptRow.tsx
+    │   ├── instrument/
+    │   │   ├── InstrumentStrip.tsx
+    │   │   ├── ModelBadge.tsx
+    │   │   └── StatusDot.tsx
+    │   ├── model/
+    │   │   └── ModelTable.tsx
+    │   └── settings/
+    │       └── SettingsPopover.tsx
+    ├── hooks/
+    │   ├── useCamera.ts
+    │   ├── useSignStream.ts
+    │   ├── useSession.ts
+    │   └── useNow.ts
+    ├── lib/
+    │   ├── contract.ts         # tipe JSON di atas
+    │   ├── format.ts           # persen, waktu, detik
+    │   ├── labels.ts           # salinan beku 46 label
+    │   └── mock.ts             # skenario demo + model list
+    └── styles/
+        ├── tokens.css
+        ├── app.css
+        └── refine.css
 ```
 
 Tidak ada state library besar. `useSession` cukup menyimpan transkrip, pengaturan,

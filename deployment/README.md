@@ -15,7 +15,7 @@ deployment/
 │   ├── preprocess_config.json
 │   ├── deploy_meta.json    # model terbaik + bobot fusion
 │   └── model_arch.py
-└── frontend/               # Phase 2: design.md + React (belum ada kode)
+└── frontend/               # Phase 2: mock React + design.md (prediksi disimulasikan)
 ```
 
 ## Cara pakai
@@ -39,7 +39,8 @@ deployment/
 
 ## Catatan penting
 
-- React + FastAPI (Phase 2) menyusul; untuk sekarang pakai deploy lokal dulu.
+- Mock React (Phase 2) ada di `frontend/`; backend FastAPI dan koneksi model belum
+  dibuat. Untuk prediksi sungguhan, pakai deploy lokal Streamlit dulu.
 - Keypoint = **126 dim** (2 tangan). Satu tangan → slot lainnya nol.
 - Flip/rotasi/crop acak **tidak** dipakai saat training; preprocessing sudah kanonik.
 - `flip_webcam` default `False` (cv2/Streamlit memberi gambar raw). Aktifkan toggle

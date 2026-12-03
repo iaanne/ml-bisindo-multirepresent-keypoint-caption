@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  caret-color: var(--ink);
+
+  --paper: #f4efe5;
+  --sheet: #fbf8f1;
+  --plate: #0f0d0b;
+  --plate-ink: #fbf8f1;
+
+  --ink: #191512;
+  --ink-2: #5e5548;
+  --ink-3: #8a8072;
+  --ink-hover: #2a241e;
+
+  --rule: #d9d0bf;
+  --rule-strong: #b9ad99;
+
+  --annotate: #b86e00;
+  --live: #c8402a;
+  --focus: #b86e00;
+
+  --wash: rgba(25, 21, 18, 0.045);
+  --wash-strong: rgba(25, 21, 18, 0.08);
+  --selection: rgba(184, 110, 0, 0.18);
+  --shadow-pop: 0 8px 24px rgba(25, 21, 18, 0.12);
+
+  --font-entry: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Skala tetap dalam rem, bukan clamp: UI produk harus stabil saat zoom. */
+  --text-entry: 5.5rem;
+  --text-h1: 2rem;
+  --text-h2: 1.375rem;
+  --text-h3: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-micro: 0.6875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-control: 2px;
+  --radius-plate: 0;
+  --radius-sheet: 0;
+  --rule-w: 1px;
+
+  --dur: 150ms;
+  --dur-set: 220ms;
+  --ease-set: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --paper: #14120f;
+  --sheet: #1b1815;
+  --plate: #0b0a09;
+
+  --ink: #f2ece1;
+  --ink-2: #b3a896;
+  --ink-3: #7e7565;
+  --ink-hover: #fffdf8;
+
+  --rule: #332e27;
+  --rule-strong: #4a4238;
+
+  --annotate: #e0a03c;
+  --live: #e2604a;
+  --focus: #e0a03c;
+
+  --wash: rgba(242, 236, 225, 0.05);
+  --wash-strong: rgba(242, 236, 225, 0.09);
+  --selection: rgba(224, 160, 60, 0.22);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
