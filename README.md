@@ -41,7 +41,8 @@ ml-bisindo-multirepresent-keypoint-caption/
     ├── model_arch.py
     ├── preprocess_runtime.py
     └── frontend/
-        └── README.md
+        ├── README.md
+        └── design.md
 ```
 
 Folder `deployment/deploy_bundle/` berisi bobot `.pth` dan tidak di-commit. Folder `upload_bisindo/` juga di-ignore dan harus diunduh terpisah dari Google Drive. Setelah diekstrak, strukturnya menjadi:
@@ -338,6 +339,12 @@ Source code aplikasi ada di folder `deployment/`. Detailnya ada di:
 
 ```text
 deployment/README.md
+```
+
+Rancangan frontend React untuk Phase 2 ada di:
+
+```text
+deployment/frontend/design.md
 ```
 
 Langkah singkat:
