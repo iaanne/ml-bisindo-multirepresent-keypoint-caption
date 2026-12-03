@@ -1,0 +1,12 @@
+numpy
+pandas
+opencv-python
+mediapipe==0.10.9
+torch
+torchvision
+timm==0.9.12
+scikit-learn
+matplotlib
+seaborn
+Pillow
+streamlit

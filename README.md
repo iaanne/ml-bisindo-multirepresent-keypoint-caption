@@ -1,6 +1,6 @@
 # BISINDO Multi-Representasi — Keypoint + Caption
 
-Repository ini berisi notebook preprocessing, training, evaluasi LOSO, dan artefak hasil preprocessing untuk dataset BISINDO. Fokus utamanya adalah kombinasi representasi **raw frame** dan **keypoint dua tangan**, dengan dukungan training enam model dan evaluasi Leave-One-Subject-Out (LOSO).
+Repository ini berisi notebook preprocessing, training, evaluasi LOSO, source deployment lokal, dan dokumentasi paket dataset BISINDO. Fokus utamanya adalah kombinasi representasi **raw frame** dan **keypoint dua tangan**, dengan dukungan training enam model dan evaluasi Leave-One-Subject-Out (LOSO).
 
 ## Ringkasan
 
@@ -24,16 +24,27 @@ Distribusi video per subjek:
 
 ## Struktur repository
 
-Repo GitHub hanya menyimpan notebook dan dokumentasi. Folder dataset besar **tidak di-commit** ke GitHub.
+Repo GitHub menyimpan notebook, dokumentasi, dependency, lisensi, dan source deployment lokal. Folder dataset besar dan bobot model **tidak di-commit** ke GitHub.
 
 ```text
 ml-bisindo-multirepresent-keypoint-caption/
 ├── README.md
 ├── .gitignore
-└── bisindo_hybrid_fixed.ipynb
+├── LICENSE
+├── requirements.txt
+├── bisindo_hybrid_fixed.ipynb
+└── deployment/
+    ├── README.md
+    ├── app_lokal.py
+    ├── config.py
+    ├── inference.py
+    ├── model_arch.py
+    ├── preprocess_runtime.py
+    └── frontend/
+        └── README.md
 ```
 
-Folder `upload_bisindo/` di-ignore dan harus diunduh terpisah dari Google Drive. Setelah diekstrak, strukturnya menjadi:
+Folder `deployment/deploy_bundle/` berisi bobot `.pth` dan tidak di-commit. Folder `upload_bisindo/` juga di-ignore dan harus diunduh terpisah dari Google Drive. Setelah diekstrak, strukturnya menjadi:
 
 ```text
 upload_bisindo/
@@ -50,6 +61,29 @@ upload_bisindo/
     ├── deployment_src.zip
     └── manifest.json
 ```
+
+## Environment
+
+### Kaggle
+
+Dependency utama untuk training sudah tersedia di image Kaggle. Section 1 notebook juga memasang versi yang dipakai proyek:
+
+```text
+mediapipe==0.10.9
+timm==0.9.12
+```
+
+`requirements.txt` tidak dibaca otomatis oleh Kaggle.
+
+### Lokal dan deployment
+
+Untuk menjalankan notebook atau aplikasi Streamlit di laptop:
+
+```bash
+pip install -r requirements.txt
+```
+
+Isi `requirements.txt` mencakup dependency training, preprocessing, evaluasi, dan deployment lokal.
 
 ## Notebook utama
 
@@ -298,6 +332,37 @@ preprocess_config.json
 deploy_meta.json
 ```
 
+## Deployment lokal (Streamlit)
+
+Source code aplikasi ada di folder `deployment/`. Detailnya ada di:
+
+```text
+deployment/README.md
+```
+
+Langkah singkat:
+
+1. Jalankan notebook Kaggle Section 17 untuk membuat `deploy_bundle/`.
+2. Download isi `/kaggle/working/deploy_bundle/` ke:
+
+   ```text
+   deployment/deploy_bundle/
+   ```
+
+3. Install dependency:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Jalankan aplikasi:
+
+   ```bash
+   streamlit run deployment/app_lokal.py
+   ```
+
+Aplikasi mendukung mode **Raw Frame**, **Keypoint**, dan **Fusion**. Bobot `.pth` dan folder `deploy_bundle/` tidak disimpan di GitHub.
+
 ## Download dataset dari Google Drive
 
 File besar tidak disimpan di GitHub karena `frames.zip` berukuran sekitar 1,44 GB dan melewati batas file GitHub (100 MB). Folder `upload_bisindo/` sudah di-ignore oleh `.gitignore`.
@@ -308,9 +373,7 @@ Download paket dataset di sini:
 
 https://drive.google.com/file/d/1W0XkPVtW1iX0gIfFn3456PaxuaFZ5m_8/view?usp=sharing
 
-Link download langsung:
-
-https://drive.google.com/uc?export=download&id=1W0XkPVtW1iX0gIfFn3456PaxuaFZ5m_8
+Buka link Google Drive di atas, lalu klik tombol **Download**. Jika muncul peringatan bahwa file terlalu besar untuk dipindai, pilih **Download anyway**.
 
 ### Cara memasang dataset
 
@@ -321,7 +384,11 @@ https://drive.google.com/uc?export=download&id=1W0XkPVtW1iX0gIfFn3456PaxuaFZ5m_8
 ml-bisindo-multirepresent-keypoint-caption/
 ├── README.md
 ├── .gitignore
+├── LICENSE
+├── requirements.txt
 ├── bisindo_hybrid_fixed.ipynb
+├── deployment/
+│   └── ...
 └── upload_bisindo/
     └── bisindo-processed/
         ├── frames.zip
@@ -360,8 +427,12 @@ upload_bisindo/bisindo-processed/
 
 langsung ke root dataset, bukan folder `upload_bisindo/`-nya.
 
-Jika Google Drive menampilkan peringatan bahwa file terlalu besar untuk dipindai, pilih **Download anyway**.
-
 ## Lisensi
 
-Tentukan lisensi repository dan dataset sebelum dipublikasikan.
+Kode pada repository ini menggunakan **MIT License**. Lihat file:
+
+```text
+LICENSE
+```
+
+Lisensi untuk dataset dan artefak hasil preprocessing dapat diatur terpisah sebelum dipublikasikan.
