@@ -65,9 +65,10 @@ export function ModelTable() {
         </a>
         <h1 className="page__title">Perbandingan model</h1>
         <p className="page__note">
-          Tabel ini diisi dari ekspor evaluasi offline Section 15. Selama training belum
-          selesai, setiap sel metrik ditulis <strong>—</strong>. Tidak ada angka contoh, dan
-          browser tidak menghitung ulang metrik atau memuat <code>.pth</code>.
+          Tabel ini diisi dari ekspor evaluasi offline (Section 15) atau dari{" "}
+          <code>deploy_meta.json</code> bila ekspor terpisah tidak ada. Sel yang metriknya memang
+          tidak tersedia ditulis <strong>—</strong>. Tidak ada angka contoh, dan browser tidak
+          menghitung ulang metrik atau memuat <code>.pth</code>.
         </p>
         <p className="page__meta">
           6 arsitektur · 3 frame · 3 keypoint · fold {fold} · subjek uji {testSubject}

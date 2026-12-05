@@ -61,6 +61,20 @@ def _installed_models() -> list[str]:
     ]
 
 
+def _normalize_eval_rows(results: dict[str, Any]) -> dict[str, Any]:
+    """Pastikan accuracy tersimpan sebagai fraksi (0-1), bukan persen."""
+    rows: dict[str, Any] = {}
+    for name, metrics in results.items():
+        if not isinstance(metrics, dict):
+            continue
+        row = dict(metrics)
+        acc = row.get("accuracy")
+        if isinstance(acc, (int, float)) and acc > 1:
+            row["accuracy"] = acc / 100.0
+        rows[name] = row
+    return rows
+
+
 def _load_eval_metrics() -> dict[str, Any]:
     for candidate in ("eval_metrics.json", "metrics.json", "model_metrics.json"):
         path = BUNDLE / candidate
@@ -69,6 +83,16 @@ def _load_eval_metrics() -> dict[str, Any]:
                 return json.loads(path.read_text(encoding="utf-8"))
             except Exception:
                 return {}
+
+    # Bundle hasil Kaggle hanya membawa deploy_meta.json; metrik ada di "results".
+    results = META.get("results") if isinstance(META, dict) else None
+    if isinstance(results, dict) and results:
+        return {
+            "source": "deploy_meta.json::results",
+            "fold": META.get("fold", 0),
+            "test_subject": META.get("test_subject", "ian"),
+            "models": _normalize_eval_rows(results),
+        }
     return {}
 
 
@@ -86,9 +110,18 @@ def _decode_frame(data_url_or_b64: str) -> np.ndarray | None:
         return None
 
 
+def _hand_backend() -> str:
+    try:
+        import mediapipe as mp
+    except Exception as exc:  # pragma: no cover - hanya diagnostik
+        return f"error: {type(exc).__name__}: {exc}"
+    return "solutions" if hasattr(mp, "solutions") else "tasks"
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     installed = _installed_models()
+    asset = Path(__file__).resolve().parent / "assets" / "hand_landmarker.task"
     return {
         "backend": "ok",
         "bundle_ready": bundle_ready(),
@@ -96,6 +129,8 @@ def health() -> dict[str, Any]:
         "installed_models": installed,
         "available": available_models(),
         "device": str(DEVICE),
+        "hand_backend": _hand_backend(),
+        "hand_task_asset": asset.is_file(),
         "fold": META.get("fold", 0),
         "test_subject": META.get("test_subject", "ian"),
     }

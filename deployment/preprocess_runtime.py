@@ -1,4 +1,8 @@
 """Preprocessing real-time — HARUS identik dengan Section 3 notebook."""
+import os
+import time
+from pathlib import Path
+
 import cv2
 import numpy as np
 import torch
@@ -15,18 +19,68 @@ EPS = 1e-6
 
 
 class HandExtractor:
-    """MediaPipe wrapper: menghasilkan pose 126-dim + bbox dalam piksel IMG_SIZE."""
+    """MediaPipe wrapper: menghasilkan pose 126-dim + bbox dalam piksel IMG_SIZE.
+
+    Mendukung dua backend MediaPipe:
+    - 0.10.x: `mp.solutions.hands` (legacy)
+    - 1.x:    `tasks` HandLandmarker, butuh `assets/hand_landmarker.task`
+    """
 
     def __init__(self):
         import mediapipe as mp
 
-        self.mp_hands = mp.solutions.hands
-        self.hands = self.mp_hands.Hands(
-            max_num_hands=2, min_detection_confidence=0.5, min_tracking_confidence=0.5
+        self._mp = mp
+        self._backend = "solutions"
+        self.hands = None
+        self._landmarker = None
+        self._ts_ms = 0
+
+        if hasattr(mp, "solutions"):
+            self.hands = mp.solutions.hands.Hands(
+                max_num_hands=2, min_detection_confidence=0.5, min_tracking_confidence=0.5
+            )
+            return
+
+        from mediapipe.tasks import python as mp_python
+        from mediapipe.tasks.python import vision
+
+        options = vision.HandLandmarkerOptions(
+            base_options=mp_python.BaseOptions(model_asset_path=str(self._task_model_path())),
+            running_mode=vision.RunningMode.VIDEO,
+            num_hands=2,
+            min_hand_detection_confidence=0.5,
+            min_hand_presence_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+        self._landmarker = vision.HandLandmarker.create_from_options(options)
+        self._backend = "tasks"
+
+    @staticmethod
+    def _task_model_path():
+        env = os.environ.get("BISINDO_HAND_MODEL")
+        candidates = [Path(env)] if env else []
+        base = Path(__file__).resolve().parent
+        candidates += [
+            base / "assets" / "hand_landmarker.task",
+            base / "deploy_bundle" / "hand_landmarker.task",
+        ]
+        for path in candidates:
+            if path.is_file():
+                return path
+        raise FileNotFoundError(
+            "MediaPipe 1.x membutuhkan model hand_landmarker.task. Unduh "
+            "https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
+            "hand_landmarker/float16/latest/hand_landmarker.task lalu simpan di "
+            "deployment/assets/hand_landmarker.task (atau set BISINDO_HAND_MODEL)."
         )
 
     def close(self):
-        self.hands.close()
+        if self._landmarker is not None:
+            self._landmarker.close()
+            self._landmarker = None
+        if self.hands is not None:
+            self.hands.close()
+            self.hands = None
 
     @staticmethod
     def canonical_frame(frame):
@@ -39,23 +93,55 @@ class HandExtractor:
         pose, box, n_hands, _ = self.process_with_landmarks(frame)
         return pose, box, n_hands
 
+    def _detect(self, rgb):
+        """return (list of 21*(x,y,z), list of 'Left'/'Right') atau ([], [])."""
+        if self._backend == "solutions":
+            res = self.hands.process(rgb)
+            if not res.multi_hand_landmarks:
+                return [], []
+            hands = [
+                [(lm.x, lm.y, lm.z) for lm in hand.landmark]
+                for hand in res.multi_hand_landmarks
+            ]
+            labels = []
+            for i in range(len(hands)):
+                label = "Right"
+                if res.multi_handedness is not None and i < len(res.multi_handedness):
+                    label = res.multi_handedness[i].classification[0].label
+                labels.append(label)
+            return hands, labels
+
+        image = self._mp.Image(
+            image_format=self._mp.ImageFormat.SRGB,
+            data=np.ascontiguousarray(rgb),
+        )
+        self._ts_ms = max(self._ts_ms + 1, int(time.monotonic() * 1000))
+        res = self._landmarker.detect_for_video(image, self._ts_ms)
+        if not res.hand_landmarks:
+            return [], []
+        hands = [[(lm.x, lm.y, lm.z) for lm in hand] for hand in res.hand_landmarks]
+        labels = []
+        for i in range(len(hands)):
+            label = "Right"
+            if res.handedness and i < len(res.handedness) and res.handedness[i]:
+                label = res.handedness[i][0].category_name or "Right"
+            labels.append(label)
+        return hands, labels
+
     def process_with_landmarks(self, frame):
         """frame: BGR uint8. return (pose126|None, bbox|None, n_hands, landmarks_01)."""
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        res = self.hands.process(rgb)
-        if not res.multi_hand_landmarks:
+        hands, labels = self._detect(rgb)
+        if not hands:
             return None, None, 0, []
         slots = np.zeros((2, 21, 3), dtype=np.float32)
         allpts = []
         landmarks_01 = []
-        info = res.multi_handedness
-        for i, hand in enumerate(res.multi_hand_landmarks):
-            pts = np.array([[lm.x, lm.y, lm.z] for lm in hand.landmark], dtype=np.float32)
+        for i, hand in enumerate(hands):
+            pts = np.array(hand, dtype=np.float32)
             allpts.append(pts[:, :2])
-            landmarks_01.append([[round(float(lm.x), 4), round(float(lm.y), 4)] for lm in hand.landmark])
-            label = "Right"
-            if info is not None and i < len(info):
-                label = info[i].classification[0].label
+            landmarks_01.append([[round(float(x), 4), round(float(y), 4)] for x, y, _ in hand])
+            label = labels[i] if i < len(labels) else "Right"
             slot = 0 if label == "Right" else 1
             wrist = pts[0]
             scale = max(float(np.linalg.norm(pts[9] - wrist)), EPS)
@@ -68,7 +154,7 @@ class HandExtractor:
         cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
         box = np.array([cx - half, cy - half, cx + half, cy + half], dtype=np.float32)
         box = np.clip(box, 0.0, 1.0) * IMG_SIZE
-        return slots.reshape(HAND_DIM), box, len(res.multi_hand_landmarks), landmarks_01
+        return slots.reshape(HAND_DIM), box, len(hands), landmarks_01
 
 
 class FrameBuffer:

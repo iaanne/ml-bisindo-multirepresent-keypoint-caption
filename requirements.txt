@@ -1,12 +1,29 @@
+# Core
 numpy
 pandas
+Pillow
+
+# Vision / webcam
 opencv-python
-mediapipe==0.10.9
+# 0.10.x memakai mp.solutions.hands; 1.x otomatis memakai tasks +
+# deployment/assets/hand_landmarker.task. Keduanya didukung preprocess_runtime.py.
+mediapipe>=0.10.21
+
+# Model
 torch
 torchvision
 timm==0.9.12
+
+# Evaluasi
 scikit-learn
 matplotlib
 seaborn
-Pillow
+
+# UI lokal (Streamlit)
 streamlit
+
+# API + frontend statis (deployment/server.py)
+fastapi
+uvicorn[standard]
+
+# Catatan: untuk GPU, pasang torch dari indeks CUDA resmi, bukan dari PyPI biasa.
