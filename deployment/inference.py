@@ -1,4 +1,5 @@
 """Load .pth, inference per mode, late fusion soft voting, debounce."""
+import sys
 from functools import lru_cache
 
 import numpy as np
@@ -6,6 +7,10 @@ import torch
 import torch.nn.functional as F
 
 from config import BUNDLE, CLASSES, DEVICE, FRAME_MODELS, IDX_TO_LABEL, KP_MODELS, META, NUM_CLASSES
+
+# Pakai model_arch.py dari deploy_bundle kalau ada, supaya cocok dengan bobot yang diekspor.
+if str(BUNDLE) not in sys.path:
+    sys.path.insert(0, str(BUNDLE))
 from model_arch import build_model
 
 
