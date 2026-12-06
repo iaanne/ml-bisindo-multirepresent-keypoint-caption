@@ -3,7 +3,8 @@ from pathlib import Path
 import json
 
 BASE = Path(__file__).resolve().parent
-BUNDLE = BASE / "deploy_bundle"
+_MERGED = BASE / "deploy_bundle_merged"
+BUNDLE = _MERGED if _MERGED.exists() else (BASE / "deploy_bundle")
 
 
 def _read(name, default):
