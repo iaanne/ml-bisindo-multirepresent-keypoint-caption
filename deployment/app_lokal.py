@@ -153,6 +153,15 @@ st.markdown(
         color: var(--ink-soft);
         font: italic 1.3rem Georgia, "Times New Roman", serif;
     }
+    .caption-box {
+        min-height: 2.6rem;
+        padding: 0.7rem 0.9rem;
+        background: #f7f3ea;
+        border: 1px solid var(--rule);
+        color: var(--ink);
+        font: 500 1.15rem/1.45 Georgia, "Times New Roman", serif;
+        overflow-wrap: anywhere;
+    }
     @media (max-width: 700px) {
         .block-container { padding-top: 1rem; }
         .masthead { align-items: start; flex-direction: column; gap: 0.7rem; }
@@ -189,6 +198,10 @@ if "last_hash" not in st.session_state:
     st.session_state.last_hash = None
 if "demo_prediction" not in st.session_state:
     st.session_state.demo_prediction = None
+if "caption_words" not in st.session_state:
+    st.session_state.caption_words = []
+if "last_stable" not in st.session_state:
+    st.session_state.last_stable = None
 
 default_app_mode = "Prediksi model" if bundle_has_models else "Demo"
 app_mode = st.radio(
@@ -332,6 +345,12 @@ else:
                         probs, by_type = predict(mode, frame_names, kp_names, ft, kt)
                     label = IDX_TO_LABEL.get(int(probs.argmax()), "?")
                     stable = st.session_state.debouncer.update(label)
+                    if stable:
+                        if stable != st.session_state.last_stable:
+                            st.session_state.caption_words.append(stable)
+                            st.session_state.last_stable = stable
+                    else:
+                        st.session_state.last_stable = None
                     prediction = html.escape(stable or label)
                     st.markdown(f'<div class="prediction-word">{prediction}</div>', unsafe_allow_html=True)
                     st.caption("Stabil setelah prediksi sama 3 kali berturut-turut.")
@@ -357,6 +376,27 @@ else:
                         '<div class="prediction-empty">Belum ada prediksi</div>'
                         '<p class="buffer-caption">Isi buffer kamera, lalu pilih <b>Prediksi</b>.</p>',
                         unsafe_allow_html=True,
+                    )
+
+                caption_text = " ".join(st.session_state.caption_words)
+                st.markdown('<div class="section-label">Caption</div>', unsafe_allow_html=True)
+                st.markdown(
+                    '<div class="caption-box">%s</div>'
+                    % (html.escape(caption_text) if caption_text else "&hellip;"),
+                    unsafe_allow_html=True,
+                )
+                cap_col1, cap_col2 = st.columns(2)
+                if cap_col1.button("Hapus caption", disabled=not caption_text):
+                    st.session_state.caption_words = []
+                    st.session_state.last_stable = None
+                    st.rerun()
+                if cap_col2.button("Bacakan caption", disabled=not caption_text):
+                    text = json.dumps(caption_text)
+                    comp_html(
+                        "<script>const u=new SpeechSynthesisUtterance(%s);"
+                        "u.lang='id-ID';u.rate=0.9;speechSynthesis.cancel();"
+                        "speechSynthesis.speak(u);</script>" % text,
+                        height=0,
                     )
 
                 if st.button("Reset buffer"):
