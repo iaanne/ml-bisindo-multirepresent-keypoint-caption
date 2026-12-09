@@ -1,0 +1,654 @@
+{
+  "data_root": "/kaggle/input/datasets/trishagarnis/bisindo-processed",
+  "split_root": null,
+  "subjects": [
+    "ian",
+    "kayla",
+    "nadhifa",
+    "trisha"
+  ],
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "adik",
+    "bapak",
+    "belajar",
+    "halo",
+    "ibu",
+    "kakak",
+    "maaf",
+    "makan",
+    "minum",
+    "sama sama",
+    "sekolah",
+    "selamat malam",
+    "selamat pagi",
+    "selamat siang",
+    "selamat sore",
+    "teman",
+    "terimakasih",
+    "tidak",
+    "tolong",
+    "ya"
+  ],
+  "num_classes": 46,
+  "rotation_report": {
+    "ian": {
+      "majority": 0,
+      "votes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "details": [
+        {
+          "file": "A_Ian_041_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_042_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_043_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_044_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_045_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_046_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_047_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Ian_048_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        }
+      ]
+    },
+    "kayla": {
+      "majority": 0,
+      "votes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "details": [
+        {
+          "file": "A_Kayla_061_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_062_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_063_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_064_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_065_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_066_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_067_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Kayla_068_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        }
+      ]
+    },
+    "nadhifa": {
+      "majority": 0,
+      "votes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "details": [
+        {
+          "file": "A_Nadhifa_021_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_022_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 1,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_023_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_024_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_025_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_026_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_027_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_Nadhifa_028_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 1,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        }
+      ]
+    },
+    "trisha": {
+      "majority": 0,
+      "votes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        180,
+        0,
+        0
+      ],
+      "details": [
+        {
+          "file": "A_trisha_001_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_002_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_003_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_004_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_005_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_006_f000.jpg",
+          "best": 180,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 1,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_007_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        },
+        {
+          "file": "A_trisha_008_f000.jpg",
+          "best": 0,
+          "scores": {
+            "0": 0,
+            "90": 0,
+            "180": 0,
+            "270": 0
+          }
+        }
+      ]
+    }
+  },
+  "rotation_fix": {},
+  "mirror_fix": {},
+  "mirror_policy": "per_video",
+  "missing_samples": 0,
+  "label_map": {
+    "classes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "adik",
+      "bapak",
+      "belajar",
+      "halo",
+      "ibu",
+      "kakak",
+      "maaf",
+      "makan",
+      "minum",
+      "sama sama",
+      "sekolah",
+      "selamat malam",
+      "selamat pagi",
+      "selamat siang",
+      "selamat sore",
+      "teman",
+      "terimakasih",
+      "tidak",
+      "tolong",
+      "ya"
+    ],
+    "num_classes": 46,
+    "label_to_idx": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 3,
+      "E": 4,
+      "F": 5,
+      "G": 6,
+      "H": 7,
+      "I": 8,
+      "J": 9,
+      "K": 10,
+      "L": 11,
+      "M": 12,
+      "N": 13,
+      "O": 14,
+      "P": 15,
+      "Q": 16,
+      "R": 17,
+      "S": 18,
+      "T": 19,
+      "U": 20,
+      "V": 21,
+      "W": 22,
+      "X": 23,
+      "Y": 24,
+      "Z": 25,
+      "adik": 26,
+      "bapak": 27,
+      "belajar": 28,
+      "halo": 29,
+      "ibu": 30,
+      "kakak": 31,
+      "maaf": 32,
+      "makan": 33,
+      "minum": 34,
+      "sama sama": 35,
+      "sekolah": 36,
+      "selamat malam": 37,
+      "selamat pagi": 38,
+      "selamat siang": 39,
+      "selamat sore": 40,
+      "teman": 41,
+      "terimakasih": 42,
+      "tidak": 43,
+      "tolong": 44,
+      "ya": 45
+    },
+    "idx_to_label": {
+      "0": "A",
+      "1": "B",
+      "2": "C",
+      "3": "D",
+      "4": "E",
+      "5": "F",
+      "6": "G",
+      "7": "H",
+      "8": "I",
+      "9": "J",
+      "10": "K",
+      "11": "L",
+      "12": "M",
+      "13": "N",
+      "14": "O",
+      "15": "P",
+      "16": "Q",
+      "17": "R",
+      "18": "S",
+      "19": "T",
+      "20": "U",
+      "21": "V",
+      "22": "W",
+      "23": "X",
+      "24": "Y",
+      "25": "Z",
+      "26": "adik",
+      "27": "bapak",
+      "28": "belajar",
+      "29": "halo",
+      "30": "ibu",
+      "31": "kakak",
+      "32": "maaf",
+      "33": "makan",
+      "34": "minum",
+      "35": "sama sama",
+      "36": "sekolah",
+      "37": "selamat malam",
+      "38": "selamat pagi",
+      "39": "selamat siang",
+      "40": "selamat sore",
+      "41": "teman",
+      "42": "terimakasih",
+      "43": "tidak",
+      "44": "tolong",
+      "45": "ya"
+    },
+    "kategori": {
+      "A": "abjad",
+      "B": "abjad",
+      "C": "abjad",
+      "D": "abjad",
+      "E": "abjad",
+      "F": "abjad",
+      "G": "abjad",
+      "H": "abjad",
+      "I": "abjad",
+      "R": "abjad",
+      "J": "abjad",
+      "K": "abjad",
+      "L": "abjad",
+      "M": "abjad",
+      "N": "abjad",
+      "O": "abjad",
+      "P": "abjad",
+      "Q": "abjad",
+      "S": "abjad",
+      "T": "abjad",
+      "U": "abjad",
+      "V": "abjad",
+      "W": "abjad",
+      "X": "abjad",
+      "Y": "abjad",
+      "Z": "abjad",
+      "adik": "kata",
+      "bapak": "kata",
+      "belajar": "kata",
+      "halo": "kata",
+      "ibu": "kata",
+      "kakak": "kata",
+      "maaf": "kata",
+      "makan": "kata",
+      "minum": "kata",
+      "sama sama": "kata",
+      "sekolah": "kata",
+      "selamat malam": "kata",
+      "selamat pagi": "kata",
+      "selamat siang": "kata",
+      "selamat sore": "kata",
+      "teman": "kata",
+      "terimakasih": "kata",
+      "tidak": "kata",
+      "tolong": "kata",
+      "ya": "kata"
+    },
+    "subjects": [
+      "ian",
+      "kayla",
+      "nadhifa",
+      "trisha"
+    ],
+    "max_frames": 16,
+    "img_size": 224,
+    "hand_dim": 126,
+    "use_hand_crop": true,
+    "crop_pad": 0.25,
+    "min_bbox_px": 96,
+    "created_at": "2026-12-03T22:14:27.523069",
+    "preliminary": false
+  }
+}

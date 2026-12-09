@@ -1,0 +1,30 @@
+{
+  "model": "BiLSTM_CTC",
+  "fold": 3,
+  "seed": 42,
+  "mode": "keypoint",
+  "kind": "ctc",
+  "status": "done",
+  "split_hash": "b4ae3bbd049548c36d42c030408ddcc0",
+  "params": 669487,
+  "inference_ms": 0.12084903121376556,
+  "best_val_macro_f1": 0.7660479348505883,
+  "val_accuracy": 0.7766749379652605,
+  "val_macro_f1": 0.7660479348505883,
+  "test_accuracy": 0.6938997821350763,
+  "test_macro_f1": 0.6716909191788271,
+  "test_weighted_f1": 0.6719022008247981,
+  "val": {
+    "loss": 0.9956623370535025,
+    "accuracy": 0.7766749379652605,
+    "macro_f1": 0.7660479348505883,
+    "weighted_f1": 0.7651084711781073
+  },
+  "test": {
+    "loss": 1.2870476353661946,
+    "accuracy": 0.6938997821350763,
+    "macro_f1": 0.6716909191788271,
+    "weighted_f1": 0.6719022008247981
+  },
+  "epochs_run": 40
+}

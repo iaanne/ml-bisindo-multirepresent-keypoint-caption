@@ -1,0 +1,44 @@
+{
+  "bilstm_ctc": {
+    "person": {
+      "accuracy": 0.038461538461538464,
+      "macro_f1": 0.0028490028490028487,
+      "minutes": 0.6
+    }
+  },
+  "stark": {
+    "person": {
+      "accuracy": 0.046153846153846156,
+      "macro_f1": 0.008205128205128205,
+      "minutes": 0.54
+    }
+  },
+  "slgtformer": {
+    "person": {
+      "accuracy": 0.06153846153846154,
+      "macro_f1": 0.03188659166920037,
+      "minutes": 0.68
+    }
+  },
+  "cnn_bilstm": {
+    "person": {
+      "accuracy": 0.08846153846153847,
+      "macro_f1": 0.05355032057461207,
+      "minutes": 1.6
+    }
+  },
+  "r3d_18": {
+    "person": {
+      "accuracy": 0.09615384615384616,
+      "macro_f1": 0.05070596815563259,
+      "minutes": 3.1
+    }
+  },
+  "video_swin": {
+    "person": {
+      "accuracy": 0.05384615384615385,
+      "macro_f1": 0.017790673584074997,
+      "minutes": 3.89
+    }
+  }
+}

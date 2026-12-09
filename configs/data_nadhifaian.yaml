@@ -1,0 +1,32 @@
+
+seed: 42
+num_frames: 16
+image_size: 224
+classes: [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z]
+paths:
+  raw_videos: dataset_bisindo/nadhifa_staged
+  raw_videos_original: dataset_bisindo/nadhifa
+  raw_videos_fixed: dataset_bisindo/raw_videos_fixed
+  metadata: dataset_bisindo/metadata.csv
+  annotations: dataset_bisindo/annotations_fixed.csv
+  review: results_nadhifaian/review
+  manifest: data/manifest_nadhifaian.csv
+  quality_report: data/quality_report_nadhifaian.csv
+  frames: data/cache/frames_nadhifaian
+  keypoints: data/cache/keypoints_nadhifaian
+  splits: data/splits_nadhifaian
+  results: results_nadhifaian
+  nadhifa_source: dataset_bisindo/nadhifa
+  nadhifa_staged: dataset_bisindo/nadhifa_staged
+keypoint:
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  min_detection_rate: 0.5
+split:
+  folds:
+    - name: person
+      test_groups: [uji]
+      trainval_groups: [latih]
+  val_per_class: 1
+  seeds: [42, 123, 777]

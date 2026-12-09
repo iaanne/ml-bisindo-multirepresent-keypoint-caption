@@ -16,3 +16,12 @@ deployment/deploy_bundle/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Lingkungan virtual dan data mentah besar
+.venv/
+.venv-*/
+dataset_bisindo/raw_videos/
+dataset_bisindo/raw_videos_fixed/
+dataset_bisindo/nadhifa/
+dataset_bisindo/nadhifa_staged/
+take 1-4 jarak normal/

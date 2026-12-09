@@ -1,6 +1,6 @@
 import type { Mode, Prediction, Settings, SignState } from "../../lib/contract";
 import type { Camera } from "../../hooks/useCamera";
-import { FRAME_MODELS, KEYPOINT_MODELS } from "../../lib/mock";
+import type { ModelCatalog } from "../../hooks/useModelCatalog";
 import { HandOverlay } from "./HandOverlay";
 import { BufferRule } from "./BufferRule";
 import { ResetIcon } from "../Icons";
@@ -8,6 +8,7 @@ import { ResetIcon } from "../Icons";
 interface CameraPlateProps {
   camera: Camera;
   settings: Settings;
+  catalog: ModelCatalog;
   onModeChange: (mode: Mode) => void;
   onUpdateSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
   state: SignState;
@@ -23,6 +24,7 @@ interface CameraPlateProps {
 export function CameraPlate({
   camera,
   settings,
+  catalog,
   onModeChange,
   onUpdateSetting,
   state,
@@ -34,6 +36,10 @@ export function CameraPlate({
   backendDown,
   onReset,
 }: CameraPlateProps) {
+  const frameModels = catalog.frame;
+  const keypointModels = catalog.keypoint;
+  const fusionFrame = catalog.fusionFrame ?? frameModels[0];
+  const fusionKeypoint = catalog.fusionKeypoint ?? keypointModels[0];
   const { mirror, mode, frameModel, keypointModel } = settings;
   const combinedValue =
     mode === "frame"
@@ -211,21 +217,23 @@ export function CameraPlate({
           onChange={(event) => handleModelChoice(event.target.value)}
         >
           <optgroup label="Frame">
-            {FRAME_MODELS.map((m) => (
+            {frameModels.map((m) => (
               <option key={`frame:${m}`} value={`frame:${m}`}>
                 Frame · {m}
               </option>
             ))}
           </optgroup>
           <optgroup label="Keypoint">
-            {KEYPOINT_MODELS.map((m) => (
+            {keypointModels.map((m) => (
               <option key={`keypoint:${m}`} value={`keypoint:${m}`}>
                 Keypoint · {m}
               </option>
             ))}
           </optgroup>
           <optgroup label="Fusion (2 Terbaik)">
-            <option value="fusion:best">Fusion · CNN_BiLSTM + STARK</option>
+            <option value="fusion:best">
+              Fusion · {fusionFrame ?? "—"} + {fusionKeypoint ?? "—"}
+            </option>
           </optgroup>
         </select>
 

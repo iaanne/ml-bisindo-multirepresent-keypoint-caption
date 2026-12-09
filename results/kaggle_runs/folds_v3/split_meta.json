@@ -1,0 +1,27 @@
+{
+  "source": "loso",
+  "folds": [
+    0,
+    1,
+    3
+  ],
+  "split_hash": "e7d18f5669a333272a4e1682e88454ac",
+  "hash_algo": "md5",
+  "counts": {
+    "0": {
+      "train": 2334,
+      "test": 853,
+      "val": 412
+    },
+    "1": {
+      "train": 2282,
+      "test": 914,
+      "val": 403
+    },
+    "3": {
+      "train": 2278,
+      "test": 918,
+      "val": 403
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "account": "adrianfarrela",
+  "dataset": "trishagarnis/bisindo-processed",
+  "kernel": "adrianfarrela/notebook54ea2ebb17",
+  "split": {
+    "mode": "loso",
+    "folds": 4,
+    "seed": 42,
+    "split_hash": "b4ae3bbd049548c36d42c030408ddcc0",
+    "val_mode": "video",
+    "val_ratio": 0.15
+  },
+  "preprocess": {
+    "max_frames": 16,
+    "img_size": 224,
+    "batch_frame": 8,
+    "batch_kp": 16,
+    "hand_dim": 126,
+    "num_hands": 2,
+    "epoch_block": 40,
+    "lr": 0.0001
+  },
+  "mirror_policy": "unflip_mirrored",
+  "runs": [
+    {
+      "name": "ian_stark",
+      "models": [
+        "STARK"
+      ],
+      "folds": "all",
+      "epochs": {
+        "STARK": 40
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 72
+    },
+    {
+      "name": "ian_3dcnn",
+      "models": [
+        "3DCNN"
+      ],
+      "folds": "all",
+      "epochs": {
+        "3DCNN": 12
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 210
+    },
+    {
+      "name": "kayla",
+      "models": [
+        "CNN_BiLSTM",
+        "BiLSTM_CTC"
+      ],
+      "folds": "all",
+      "epochs": {
+        "CNN_BiLSTM": 20,
+        "BiLSTM_CTC": 40
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 347
+    },
+    {
+      "name": "nadhifa_videoswin",
+      "models": [
+        "VideoSwin"
+      ],
+      "folds": "all",
+      "epochs": {
+        "VideoSwin": 12
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 213
+    },
+    {
+      "name": "nadhifa_slgtformer_a",
+      "models": [
+        "SLGTformer"
+      ],
+      "folds": [
+        0,
+        1
+      ],
+      "epochs": {
+        "SLGTformer": 40
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 54
+    },
+    {
+      "name": "nadhifa_slgtformer_b",
+      "models": [
+        "SLGTformer"
+      ],
+      "folds": [
+        2,
+        3
+      ],
+      "epochs": {
+        "SLGTformer": 40
+      },
+      "mirror_policy": "unflip_mirrored",
+      "gpu": "P100",
+      "wall_min": 56
+    }
+  ],
+  "bundle": {
+    "path": "deployment/deploy_bundle_merged",
+    "trained_models": [
+      "3DCNN",
+      "BiLSTM_CTC",
+      "CNN_BiLSTM",
+      "SLGTformer",
+      "STARK",
+      "VideoSwin"
+    ],
+    "model_folds": {
+      "3DCNN": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.8598451173903519
+      },
+      "STARK": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.9027472203871084
+      },
+      "CNN_BiLSTM": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.7799284341327418
+      },
+      "BiLSTM_CTC": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.7058917703989992
+      },
+      "VideoSwin": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.835287395392913
+      },
+      "SLGTformer": {
+        "fold": 2,
+        "seed": 42,
+        "test_subject": "nadhifa",
+        "test_macro_f1": 0.5799338574129215
+      }
+    },
+    "fusion_pair": {
+      "frame": "3DCNN",
+      "keypoint": "STARK"
+    },
+    "fusion_weights": {
+      "frame": 0.78,
+      "keypoint": 0.22
+    }
+  }
+}

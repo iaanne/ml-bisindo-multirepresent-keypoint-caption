@@ -34,12 +34,12 @@ function formatParams(params: number | null): string {
   return `${Math.round(params / 1_000)} rb`;
 }
 
-export function ModelTable() {
+export function ModelTable({ fold }: { fold: number }) {
   const [data, setData] = useState<ModelsResponse | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/models")
+    fetch(`/api/models?fold=${fold}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
       .then((json: ModelsResponse) => {
         if (!cancelled) setData(json);
@@ -50,10 +50,10 @@ export function ModelTable() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fold]);
 
   const rows = data?.models ?? FALLBACK_ROWS;
-  const fold = data?.fold ?? 0;
+  const shownFold = data?.fold ?? fold;
   const testSubject = data?.test_subject ?? "ian";
 
   return (
@@ -71,7 +71,7 @@ export function ModelTable() {
           menghitung ulang metrik atau memuat <code>.pth</code>.
         </p>
         <p className="page__meta">
-          6 arsitektur · 3 frame · 3 keypoint · fold {fold} · subjek uji {testSubject}
+          6 arsitektur · 3 frame · 3 keypoint · fold {shownFold} · subjek uji {testSubject}
         </p>
       </div>
 

@@ -1,0 +1,2 @@
+model,branch,runs,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,parameters
+stark,keypoint,1,0.6792452830188679,0.0,0.6227106227106227,0.0,417050

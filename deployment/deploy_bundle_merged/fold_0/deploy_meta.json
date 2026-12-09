@@ -1,0 +1,136 @@
+{
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "adik",
+    "bapak",
+    "belajar",
+    "halo",
+    "ibu",
+    "kakak",
+    "maaf",
+    "makan",
+    "minum",
+    "sama sama",
+    "sekolah",
+    "selamat malam",
+    "selamat pagi",
+    "selamat siang",
+    "selamat sore",
+    "teman",
+    "terimakasih",
+    "tidak",
+    "tolong",
+    "ya"
+  ],
+  "num_classes": 46,
+  "split_hash": "e7d18f5669a333272a4e1682e88454ac",
+  "subjects": [
+    "ian",
+    "kayla",
+    "nadhifa",
+    "trisha"
+  ],
+  "fold": 0,
+  "test_subject": "ian",
+  "created_at": "2026-12-09 03:53:09",
+  "fusion": [
+    {
+      "fold": 0,
+      "frame_model": "VideoSwin",
+      "kp_model": "BiLSTM_CTC",
+      "alpha": 0.65,
+      "val_macro_f1": 0.9903,
+      "test_accuracy": 0.6717,
+      "test_macro_f1": 0.6558
+    },
+    {
+      "fold": 1,
+      "frame_model": "VideoSwin",
+      "kp_model": "BiLSTM_CTC",
+      "alpha": 0.75,
+      "val_macro_f1": 0.9924,
+      "test_accuracy": 0.7648,
+      "test_macro_f1": 0.7534
+    },
+    {
+      "fold": 3,
+      "frame_model": "VideoSwin",
+      "kp_model": "BiLSTM_CTC",
+      "alpha": 0.9,
+      "val_macro_f1": 0.9824,
+      "test_accuracy": 0.7614,
+      "test_macro_f1": 0.7398
+    }
+  ],
+  "model_folds": {
+    "STARK": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.7429141358440026
+    },
+    "3DCNN": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.5006137596420276
+    },
+    "BiLSTM_CTC": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.6440333760111965
+    },
+    "SLGTformer": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.5596626482848487
+    },
+    "VideoSwin": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.5544944959956787
+    },
+    "CNN_BiLSTM": {
+      "fold": 0,
+      "seed": 42,
+      "test_subject": "ian",
+      "test_macro_f1": 0.4589290790945655
+    }
+  },
+  "trained_models": [
+    "3DCNN",
+    "BiLSTM_CTC",
+    "CNN_BiLSTM",
+    "SLGTformer",
+    "STARK",
+    "VideoSwin"
+  ]
+}

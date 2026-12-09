@@ -3,7 +3,7 @@ import type { Mode, Prediction, Settings, SignState } from "../../lib/contract";
 import type { Camera } from "../../hooks/useCamera";
 import { useNow } from "../../hooks/useNow";
 import { entryTier, milliseconds, pct, secondsSince, signed } from "../../lib/format";
-import { FRAME_MODELS, KEYPOINT_MODELS } from "../../lib/mock";
+import type { ModelCatalog } from "../../hooks/useModelCatalog";
 import { GearIcon, ResetIcon } from "../Icons";
 import { BufferRule } from "./BufferRule";
 import { HandOverlay } from "./HandOverlay";
@@ -11,6 +11,7 @@ import { HandOverlay } from "./HandOverlay";
 interface FullscreenStageProps {
   camera: Camera;
   settings: Settings;
+  catalog: ModelCatalog;
   state: SignState;
   prediction: Prediction;
   buffer: number;
@@ -36,6 +37,7 @@ const MODES: Array<{ value: Mode; label: string }> = [
 export function FullscreenStage({
   camera,
   settings,
+  catalog,
   state,
   prediction,
   buffer,
@@ -129,7 +131,7 @@ export function FullscreenStage({
                   value={settings.frameModel}
                   onChange={(event) => onUpdateSetting("frameModel", event.target.value)}
                 >
-                  {FRAME_MODELS.map((m) => (
+                  {catalog.frame.map((m) => (
                     <option key={m} value={m}>
                       {m}
                     </option>
@@ -142,7 +144,7 @@ export function FullscreenStage({
                   value={settings.keypointModel}
                   onChange={(event) => onUpdateSetting("keypointModel", event.target.value)}
                 >
-                  {KEYPOINT_MODELS.map((m) => (
+                  {catalog.keypoint.map((m) => (
                     <option key={m} value={m}>
                       {m}
                     </option>

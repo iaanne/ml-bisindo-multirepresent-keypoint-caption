@@ -7,7 +7,7 @@ const nextId = () => `row-${++rowCounter}`;
 
 const DEFAULT_SETTINGS: Settings = {
   mode: "fusion",
-  frameModel: "CNN_BiLSTM",
+  frameModel: "3DCNN",
   keypointModel: "STARK",
   debounce: 3,
   thresholdEnabled: false,

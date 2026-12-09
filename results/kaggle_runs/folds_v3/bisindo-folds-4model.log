@@ -1,0 +1,724 @@
+[{"stream_name":"stderr","time":7.593307901,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.593339117,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.593342987,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.593345533,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.173413981,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.173442548,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.173449417,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.173456984,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.290585046,"data":"OUT_ROOT : /kaggle/working\n"}
+,{"stream_name":"stdout","time":9.290613269,"data":"Model    : ['VideoSwin', 'CNN_BiLSTM', 'BiLSTM_CTC', 'SLGTformer']\n"}
+,{"stream_name":"stdout","time":27.612993513,"data":"Torch 2.11.0+cu130 | CUDA True | Device cuda\n"}
+,{"stream_name":"stdout","time":27.613059396,"data":"GPU : Tesla T4\n"}
+,{"stream_name":"stdout","time":27.77287052,"data":"DATA_ROOT  : /kaggle/input/datasets/trishagarnis/bisindo-processed\n"}
+,{"stream_name":"stdout","time":27.958293421,"data":"SPLIT_ROOT : None\n"}
+,{"stream_name":"stdout","time":28.445336293,"data":"Baris dataset : 86018 | video : 3599\n"}
+,{"stream_name":"stdout","time":28.445383822,"data":"Kolom : ['video_id', 'frame_index', 'frame_path', 'keypoint_path', 'bbox_path', 'label', 'kategori', 'subjek', 'take', 'mirror']\n"}
+,{"stream_name":"stdout","time":28.445388643,"data":"Filter QC  : 3599 -\u003e 3599 video\n"}
+,{"stream_name":"stdout","time":28.740276219,"data":"HAND_DIM terdeteksi : 126 | N_HANDS: 2\n"}
+,{"stream_name":"stdout","time":28.740301728,"data":"\n"}
+,{"stream_name":"stdout","time":28.740306482,"data":"Subjek : ['ian', 'kayla', 'nadhifa', 'trisha']\n"}
+,{"stream_name":"stdout","time":28.740313179,"data":"Kelas  : 46 ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'adik', 'bapak', 'belajar', 'halo', 'ibu', 'kakak', 'maaf', 'makan', 'minum', 'sama sama', 'sekolah', 'selamat malam', 'selamat pagi', 'selamat siang', 'selamat sore', 'teman', 'terimakasih', 'tidak', 'tolong', 'ya']\n"}
+,{"stream_name":"stdout","time":28.740319084,"data":"\n"}
+,{"stream_name":"stdout","time":28.740324351,"data":"Sebaran kelas x subjek:\n"}
+,{"stream_name":"stdout","time":28.740332176,"data":"label      A    B    C    D    E    F    G    H    I    J    K    L    M    N    O    P    Q    R    S    T    U    V    W    X    Y    Z  adik  bapak  belajar  halo  ibu  kakak  maaf  makan  minum  sama sama  sekolah  selamat malam  selamat pagi  selamat siang  selamat sore  teman  terimakasih  tidak  tolong   ya\n"}
+,{"stream_name":"stdout","time":28.740335368,"data":"subjek                                                                                                                                                                                                                                                                                                                     \n"}
+,{"stream_name":"stdout","time":28.74033829,"data":"ian      573  419  399  443  375  595  210  556  313  457  345  405  400  345  386  531  482  535  482  333  396  316  383  350  365  251   903    422     1033   567  435    710   695    537    842        714      635            453           458            506           416    401          768    833     656  818\n"}
+,{"stream_name":"stdout","time":28.740353024,"data":"kayla    453  474  424  471  448  444  425  446  453  772  453  449  440  427  471  443  475  430  456  444  453  433  413  431  416  372   455    501      460   557  417    531   487    469    484        462      523            682           537            557           566    573          300    522     458  490\n"}
+,{"stream_name":"stdout","time":28.740357024,"data":"nadhifa  211  468  383  511  321  475  383  394  251  476  364  343  382  397  406  385  586  497  492  383  461  388  451  387  663  102   393    523      475   525  408    514   542    417    411        453      460            505           540            591           608    518          434    514     426  463\n"}
+,{"stream_name":"stdout","time":28.740359952,"data":"trisha   618  569  504  505  448  472  397  496  469  448  464  419  400  403  420  507  486  430  500  442  419  418  410  372  412  368   445    498      473   398  393    350   483    431    499        467      477            406           496            403           469    339          373    405     360  483\n"}
+,{"stream_name":"stdout","time":28.740362729,"data":"\n"}
+,{"stream_name":"stdout","time":28.740364914,"data":"Rata-rata mirror per subjek:\n"}
+,{"stream_name":"stdout","time":28.74036728,"data":"subjek\n"}
+,{"stream_name":"stdout","time":28.740369497,"data":"ian        0.816\n"}
+,{"stream_name":"stdout","time":28.740371718,"data":"kayla      0.021\n"}
+,{"stream_name":"stdout","time":28.740374,"data":"nadhifa    0.013\n"}
+,{"stream_name":"stdout","time":28.740376195,"data":"trisha     0.003\n"}
+,{"stream_name":"stdout","time":28.740378382,"data":"\n"}
+,{"stream_name":"stdout","time":28.74038053,"data":"Nilai rotation per subjek:\n"}
+,{"stream_name":"stdout","time":28.740382859,"data":"subjek\n"}
+,{"stream_name":"stdout","time":28.740385051,"data":"ian        [180]\n"}
+,{"stream_name":"stdout","time":28.740387239,"data":"kayla        [0]\n"}
+,{"stream_name":"stdout","time":28.740389519,"data":"nadhifa      [0]\n"}
+,{"stream_name":"stdout","time":28.74039176,"data":"trisha       [0]\n"}
+,{"stream_name":"stdout","time":29.48966898,"data":"\n"}
+,{"stream_name":"stdout","time":29.48969928,"data":"File hilang pada 600 sampel : 0\n"}
+,{"stream_name":"stdout","time":33.037424134,"data":"\n"}
+,{"stream_name":"stdout","time":33.03746167,"data":"Rekomendasi rotasi per subjek (0 berarti sudah tegak):\n"}
+,{"stream_name":"stdout","time":33.037467715,"data":"  ian        -\u003e   0 derajat | votes [0, 0, 0, 0, 0, 0, 0, 0]\n"}
+,{"stream_name":"stdout","time":33.037473041,"data":"  kayla      -\u003e   0 derajat | votes [0, 0, 0, 0, 0, 0, 0, 0]\n"}
+,{"stream_name":"stdout","time":33.03747764,"data":"  nadhifa    -\u003e   0 derajat | votes [0, 0, 0, 0, 0, 0, 0, 0]\n"}
+,{"stream_name":"stdout","time":33.037482041,"data":"  trisha     -\u003e   0 derajat | votes [0, 0, 0, 0, 0, 180, 0, 0]\n"}
+,{"stream_name":"stdout","time":33.037486527,"data":"Koreksi rotasi diterapkan saat load : {}\n"}
+,{"stream_name":"stdout","time":33.037495547,"data":"Koreksi mirror : {'ian': {'unflip': True}}\n"}
+,{"stream_name":"stdout","time":33.608885975,"data":"\n"}
+,{"stream_name":"stdout","time":33.608916905,"data":"Laporan audit disimpan di /kaggle/working/audit_report.json\n"}
+,{"stream_name":"stdout","time":33.831674719,"data":"Sumber split : loso\n"}
+,{"stream_name":"stdout","time":33.831709821,"data":"Fold tersedia: [0, 1, 3]\n"}
+,{"stream_name":"stdout","time":33.982293006,"data":"  Fold 0 -\u003e {'train': 2334, 'test': 853, 'val': 412}\n"}
+,{"stream_name":"stdout","time":34.140653074,"data":"  Fold 1 -\u003e {'train': 2282, 'test': 914, 'val': 403}\n"}
+,{"stream_name":"stdout","time":34.209041616,"data":"  Fold 3 -\u003e {'train': 2278, 'test': 918, 'val': 403}\n"}
+,{"stream_name":"stdout","time":34.209062533,"data":"\n"}
+,{"stream_name":"stdout","time":34.209066643,"data":"SPLIT_HASH : e7d18f5669a333272a4e1682e88454ac\n"}
+,{"stream_name":"stdout","time":34.209069993,"data":"Split disimpan di /kaggle/working\n"}
+,{"stream_name":"stdout","time":34.31549029,"data":"RESTORE: tidak ada hasil commit sebelumnya yang ditemukan.\n"}
+,{"stream_name":"stdout","time":34.382566962,"data":"Dataset siap. Contoh fold: [0, 1]\n"}
+,{"stream_name":"stdout","time":37.128983182,"data":"Downloading: \"https://download.pytorch.org/models/swin3d_t-7615ae03.pth\" to /root/.cache/torch/hub/checkpoints/swin3d_t-7615ae03.pth\n"}
+,{"stream_name":"stderr","time":37.130055916,"data":"\r  0%|          | 0.00/122M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":37.231448591,"data":"\r  0%|          | 0.00/122M [00:00\u003c?, ?B/s]\r  1%|          | 1.50M/122M [00:00\u003c00:08, 15.7MB/s]\n"}
+,{"stream_name":"stderr","time":37.331974838,"data":"\r  1%|          | 1.50M/122M [00:00\u003c00:08, 15.7MB/s]\r 14%|█▎        | 16.5M/122M [00:00\u003c00:01, 98.7MB/s]\n"}
+,{"stream_name":"stderr","time":37.431936683,"data":"\r 14%|█▎        | 16.5M/122M [00:00\u003c00:01, 98.7MB/s]\r 29%|██▊       | 34.8M/122M [00:00\u003c00:00, 141MB/s] \n"}
+,{"stream_name":"stderr","time":37.531950103,"data":"\r 29%|██▊       | 34.8M/122M [00:00\u003c00:00, 141MB/s] \r 43%|████▎     | 52.5M/122M [00:00\u003c00:00, 158MB/s]\n"}
+,{"stream_name":"stderr","time":37.63316829,"data":"\r 43%|████▎     | 52.5M/122M [00:00\u003c00:00, 158MB/s]\r 58%|█████▊    | 70.4M/122M [00:00\u003c00:00, 169MB/s]\n"}
+,{"stream_name":"stderr","time":37.733324673,"data":"\r 58%|█████▊    | 70.4M/122M [00:00\u003c00:00, 169MB/s]\r 72%|███████▏  | 88.0M/122M [00:00\u003c00:00, 174MB/s]\n"}
+,{"stream_name":"stderr","time":37.833535881,"data":"\r 72%|███████▏  | 88.0M/122M [00:00\u003c00:00, 174MB/s]\r 87%|████████▋ | 106M/122M [00:00\u003c00:00, 178MB/s] \n"}
+,{"stream_name":"stderr","time":37.918272608,"data":"\r 87%|████████▋ | 106M/122M [00:00\u003c00:00, 178MB/s] \r100%|██████████| 122M/122M [00:00\u003c00:00, 162MB/s]\n"}
+,{"stream_name":"stderr","time":37.933495252,"data":"\r100%|██████████| 122M/122M [00:00\u003c00:00, 162MB/s]\n"}
+,{"stream_name":"stderr","time":37.933523569,"data":"\n"}
+,{"stream_name":"stderr","time":37.933529505,"data":"\n"}
+,{"stream_name":"stdout","time":38.112223392,"data":"Training VideoSwin fold 0 seed 42 | epoch 1-12 dari 12 | params 27,885,844\n"}
+,{"stream_name":"stdout","time":1604.762479252,"data":"Ep   1/12 | tr 2.2375/0.515 | val 1.1765/0.862 F1 0.858 | 1566.4s *\n"}
+,{"stream_name":"stdout","time":1853.624489919,"data":"Ep   2/12 | tr 1.0867/0.900 | val 0.9882/0.910 F1 0.907 | 248.9s *\n"}
+,{"stream_name":"stdout","time":2101.851333733,"data":"Ep   3/12 | tr 0.8843/0.961 | val 0.9183/0.939 F1 0.935 | 248.2s *\n"}
+,{"stream_name":"stdout","time":2350.164957839,"data":"Ep   4/12 | tr 0.8240/0.979 | val 0.8399/0.973 F1 0.973 | 248.3s *\n"}
+,{"stream_name":"stdout","time":2597.823206598,"data":"Ep   5/12 | tr 0.7702/0.991 | val 0.7872/0.981 F1 0.981 | 247.7s *\n"}
+,{"stream_name":"stdout","time":2845.471291174,"data":"Ep   6/12 | tr 0.7428/0.994 | val 0.7642/0.981 F1 0.981 | 247.7s\n"}
+,{"stream_name":"stdout","time":3093.246149102,"data":"Ep   7/12 | tr 0.7236/0.997 | val 0.7555/0.985 F1 0.985 | 247.8s *\n"}
+,{"stream_name":"stdout","time":3341.038981088,"data":"Ep   8/12 | tr 0.7139/0.999 | val 0.7428/0.985 F1 0.985 | 247.8s\n"}
+,{"stream_name":"stdout","time":3588.871533126,"data":"Ep   9/12 | tr 0.7089/0.999 | val 0.7452/0.988 F1 0.988 | 247.8s *\n"}
+,{"stream_name":"stdout","time":3836.749801144,"data":"Ep  10/12 | tr 0.7115/1.000 | val 0.7421/0.985 F1 0.985 | 247.9s\n"}
+,{"stream_name":"stdout","time":4084.526849426,"data":"Ep  11/12 | tr 0.7066/0.999 | val 0.7407/0.988 F1 0.988 | 247.8s *\n"}
+,{"stream_name":"stdout","time":4332.342658821,"data":"Ep  12/12 | tr 0.7032/1.000 | val 0.7402/0.988 F1 0.988 | 247.8s\n"}
+,{"stream_name":"stdout","time":4968.228759022,"data":"Selesai VideoSwin fold 0 seed 42 | test acc 0.5698 macro-F1 0.5545\n"}
+,{"stream_name":"stdout","time":4971.412936759,"data":"Training VideoSwin fold 1 seed 42 | epoch 1-12 dari 12 | params 27,885,844\n"}
+,{"stream_name":"stdout","time":5215.417737865,"data":"Ep   1/12 | tr 2.2418/0.513 | val 1.3454/0.804 F1 0.789 | 243.8s *\n"}
+,{"stream_name":"stdout","time":5459.265252252,"data":"Ep   2/12 | tr 1.1037/0.900 | val 0.9382/0.928 F1 0.922 | 243.8s *\n"}
+,{"stream_name":"stdout","time":5703.204021823,"data":"Ep   3/12 | tr 0.9033/0.961 | val 0.9374/0.938 F1 0.936 | 243.9s *\n"}
+,{"stream_name":"stdout","time":5946.877894966,"data":"Ep   4/12 | tr 0.8299/0.978 | val 0.8615/0.960 F1 0.960 | 243.7s *\n"}
+,{"stream_name":"stdout","time":6190.365596205,"data":"Ep   5/12 | tr 0.7744/0.991 | val 0.8169/0.970 F1 0.970 | 243.5s *\n"}
+,{"stream_name":"stdout","time":6433.780905796,"data":"Ep   6/12 | tr 0.7515/0.994 | val 0.8009/0.970 F1 0.971 | 243.4s *\n"}
+,{"stream_name":"stdout","time":6676.82146108,"data":"Ep   7/12 | tr 0.7261/0.997 | val 0.7880/0.980 F1 0.980 | 243.0s *\n"}
+,{"stream_name":"stdout","time":6919.965537337,"data":"Ep   8/12 | tr 0.7179/0.998 | val 0.7766/0.980 F1 0.980 | 243.1s *\n"}
+,{"stream_name":"stdout","time":7162.66312502,"data":"Ep   9/12 | tr 0.7117/0.998 | val 0.7571/0.990 F1 0.990 | 242.7s *\n"}
+,{"stream_name":"stdout","time":7407.348307197,"data":"Ep  10/12 | tr 0.7106/1.000 | val 0.7574/0.985 F1 0.985 | 244.7s\n"}
+,{"stream_name":"stdout","time":7650.740599719,"data":"Ep  11/12 | tr 0.7083/1.000 | val 0.7561/0.983 F1 0.982 | 243.4s\n"}
+,{"stream_name":"stdout","time":7893.826707631,"data":"Ep  12/12 | tr 0.7068/0.999 | val 0.7554/0.983 F1 0.982 | 243.1s\n"}
+,{"stream_name":"stdout","time":7956.668908619,"data":"Selesai VideoSwin fold 1 seed 42 | test acc 0.7133 macro-F1 0.6986\n"}
+,{"stream_name":"stdout","time":7959.489299319,"data":"Training VideoSwin fold 3 seed 42 | epoch 1-12 dari 12 | params 27,885,844\n"}
+,{"stream_name":"stdout","time":8203.386727878,"data":"Ep   1/12 | tr 2.3455/0.488 | val 1.2812/0.809 F1 0.806 | 243.7s *\n"}
+,{"stream_name":"stdout","time":8446.288703391,"data":"Ep   2/12 | tr 1.1780/0.867 | val 1.0176/0.911 F1 0.901 | 242.9s *\n"}
+,{"stream_name":"stdout","time":8689.199938172,"data":"Ep   3/12 | tr 0.9566/0.940 | val 0.8966/0.950 F1 0.949 | 242.9s *\n"}
+,{"stream_name":"stdout","time":8931.862972428,"data":"Ep   4/12 | tr 0.8598/0.967 | val 0.8709/0.960 F1 0.959 | 242.7s *\n"}
+,{"stream_name":"stdout","time":9174.648791225,"data":"Ep   5/12 | tr 0.7819/0.989 | val 0.8279/0.973 F1 0.972 | 242.8s *\n"}
+,{"stream_name":"stdout","time":9417.176573115,"data":"Ep   6/12 | tr 0.7534/0.993 | val 0.8167/0.970 F1 0.970 | 242.5s\n"}
+,{"stream_name":"stdout","time":9659.242375775,"data":"Ep   7/12 | tr 0.7334/0.997 | val 0.7902/0.980 F1 0.979 | 242.1s *\n"}
+,{"stream_name":"stdout","time":9901.001660249,"data":"Ep   8/12 | tr 0.7187/0.999 | val 0.7862/0.970 F1 0.969 | 241.8s\n"}
+,{"stream_name":"stdout","time":10143.348513406,"data":"Ep   9/12 | tr 0.7164/0.998 | val 0.7784/0.975 F1 0.974 | 242.3s\n"}
+,{"stream_name":"stdout","time":10385.459658061,"data":"Ep  10/12 | tr 0.7147/0.997 | val 0.7759/0.980 F1 0.980 | 242.1s *\n"}
+,{"stream_name":"stdout","time":10627.478327512,"data":"Ep  11/12 | tr 0.7126/0.999 | val 0.7725/0.980 F1 0.980 | 242.0s\n"}
+,{"stream_name":"stdout","time":10870.229898023,"data":"Ep  12/12 | tr 0.7052/0.999 | val 0.7719/0.980 F1 0.980 | 242.8s *\n"}
+,{"stream_name":"stdout","time":10933.466909407,"data":"Selesai VideoSwin fold 3 seed 42 | test acc 0.7549 macro-F1 0.7334\n"}
+,{"stream_name":"stdout","time":10935.698306269,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":10935.699322462,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":10935.80077875,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 24%|██▍       | 10.6M/44.7M [00:00\u003c00:00, 111MB/s]\n"}
+,{"stream_name":"stderr","time":10935.901162956,"data":"\r 24%|██▍       | 10.6M/44.7M [00:00\u003c00:00, 111MB/s]\r 70%|██████▉   | 31.2M/44.7M [00:00\u003c00:00, 172MB/s]\n"}
+,{"stream_name":"stderr","time":10935.961105379,"data":"\r 70%|██████▉   | 31.2M/44.7M [00:00\u003c00:00, 172MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 180MB/s]\n"}
+,{"stream_name":"stderr","time":10936.001906475,"data":"\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 180MB/s]\n"}
+,{"stream_name":"stderr","time":10936.001963669,"data":"\n"}
+,{"stream_name":"stderr","time":10936.001972733,"data":"\n"}
+,{"stream_name":"stdout","time":10936.108776939,"data":"Training CNN_BiLSTM fold 0 seed 42 | epoch 1-20 dari 20 | params 14,402,543\n"}
+,{"stream_name":"stdout","time":11103.402919205,"data":"Ep   1/20 | tr 3.5429/0.126 | val 2.7995/0.422 F1 0.362 | 167.1s *\n"}
+,{"stream_name":"stdout","time":11255.422451953,"data":"Ep   2/20 | tr 2.5234/0.399 | val 1.7417/0.782 F1 0.753 | 152.0s *\n"}
+,{"stream_name":"stdout","time":11407.013903254,"data":"Ep   3/20 | tr 1.7514/0.700 | val 1.2089/0.898 F1 0.885 | 151.6s *\n"}
+,{"stream_name":"stdout","time":11558.328905929,"data":"Ep   4/20 | tr 1.2824/0.872 | val 0.9870/0.942 F1 0.940 | 151.3s *\n"}
+,{"stream_name":"stdout","time":11710.922147588,"data":"Ep   5/20 | tr 1.0401/0.946 | val 0.9004/0.949 F1 0.945 | 152.6s *\n"}
+,{"stream_name":"stdout","time":11862.498957326,"data":"Ep   6/20 | tr 0.9288/0.965 | val 0.8802/0.959 F1 0.958 | 151.6s *\n"}
+,{"stream_name":"stdout","time":12015.021384473,"data":"Ep   7/20 | tr 0.8712/0.981 | val 0.8634/0.964 F1 0.964 | 152.5s *\n"}
+,{"stream_name":"stdout","time":12165.774730214,"data":"Ep   8/20 | tr 0.8253/0.991 | val 0.8422/0.968 F1 0.968 | 150.8s *\n"}
+,{"stream_name":"stdout","time":12317.494255213,"data":"Ep   9/20 | tr 0.8125/0.995 | val 0.7872/0.983 F1 0.983 | 151.7s *\n"}
+,{"stream_name":"stdout","time":12469.140918887,"data":"Ep  10/20 | tr 0.7990/0.997 | val 0.8243/0.973 F1 0.973 | 151.6s\n"}
+,{"stream_name":"stdout","time":12621.592210469,"data":"Ep  11/20 | tr 0.7907/0.998 | val 0.8090/0.981 F1 0.981 | 152.4s\n"}
+,{"stream_name":"stdout","time":12772.428139558,"data":"Ep  12/20 | tr 0.7817/1.000 | val 0.7968/0.976 F1 0.976 | 150.8s\n"}
+,{"stream_name":"stdout","time":12923.572018218,"data":"Ep  13/20 | tr 0.7759/1.000 | val 0.8265/0.966 F1 0.966 | 151.1s\n"}
+,{"stream_name":"stdout","time":13075.745909459,"data":"Ep  14/20 | tr 0.7733/1.000 | val 0.8228/0.971 F1 0.971 | 152.2s\n"}
+,{"stream_name":"stdout","time":13227.908716565,"data":"Ep  15/20 | tr 0.7725/1.000 | val 0.8064/0.976 F1 0.976 | 152.2s\n"}
+,{"stream_name":"stdout","time":13379.265173345,"data":"Ep  16/20 | tr 0.7683/1.000 | val 0.8020/0.976 F1 0.976 | 151.4s\n"}
+,{"stream_name":"stdout","time":13530.489133348,"data":"Ep  17/20 | tr 0.7691/1.000 | val 0.7995/0.976 F1 0.976 | 151.2s\n"}
+,{"stream_name":"stdout","time":13682.028397759,"data":"Ep  18/20 | tr 0.7688/1.000 | val 0.7913/0.976 F1 0.976 | 151.5s\n"}
+,{"stream_name":"stdout","time":13835.034008913,"data":"Ep  19/20 | tr 0.7678/1.000 | val 0.8035/0.976 F1 0.976 | 153.0s\n"}
+,{"stream_name":"stdout","time":13835.034043264,"data":"Early stop di epoch 19\n"}
+,{"stream_name":"stdout","time":13887.959563719,"data":"Selesai CNN_BiLSTM fold 0 seed 42 | test acc 0.4713 macro-F1 0.4589\n"}
+,{"stream_name":"stdout","time":13890.069649225,"data":"Training CNN_BiLSTM fold 1 seed 42 | epoch 1-20 dari 20 | params 14,402,543\n"}
+,{"stream_name":"stdout","time":14047.97891448,"data":"Ep   1/20 | tr 3.5936/0.088 | val 2.9646/0.305 F1 0.249 | 157.7s *\n"}
+,{"stream_name":"stdout","time":14206.244815319,"data":"Ep   2/20 | tr 2.6487/0.383 | val 1.8663/0.752 F1 0.735 | 158.3s *\n"}
+,{"stream_name":"stdout","time":14364.06565439,"data":"Ep   3/20 | tr 1.8584/0.655 | val 1.2578/0.896 F1 0.887 | 157.8s *\n"}
+,{"stream_name":"stdout","time":14521.525869992,"data":"Ep   4/20 | tr 1.3841/0.823 | val 1.0403/0.918 F1 0.917 | 157.5s *\n"}
+,{"stream_name":"stdout","time":14677.600271698,"data":"Ep   5/20 | tr 1.1225/0.906 | val 0.9711/0.921 F1 0.914 | 156.1s\n"}
+,{"stream_name":"stdout","time":14833.390259311,"data":"Ep   6/20 | tr 0.9823/0.956 | val 0.8916/0.950 F1 0.949 | 155.8s *\n"}
+,{"stream_name":"stdout","time":14989.308728435,"data":"Ep   7/20 | tr 0.9143/0.974 | val 0.8895/0.940 F1 0.936 | 155.9s\n"}
+,{"stream_name":"stdout","time":15145.463611073,"data":"Ep   8/20 | tr 0.8612/0.983 | val 0.9043/0.940 F1 0.939 | 156.2s\n"}
+,{"stream_name":"stdout","time":15299.113594587,"data":"Ep   9/20 | tr 0.8324/0.991 | val 0.8607/0.953 F1 0.953 | 153.7s *\n"}
+,{"stream_name":"stdout","time":15453.970313946,"data":"Ep  10/20 | tr 0.8090/0.995 | val 0.8478/0.965 F1 0.966 | 154.9s *\n"}
+,{"stream_name":"stdout","time":15609.816014386,"data":"Ep  11/20 | tr 0.8012/0.996 | val 0.8337/0.963 F1 0.963 | 155.8s\n"}
+,{"stream_name":"stdout","time":15765.624332546,"data":"Ep  12/20 | tr 0.7893/0.999 | val 0.8376/0.960 F1 0.961 | 155.8s\n"}
+,{"stream_name":"stdout","time":15919.970590912,"data":"Ep  13/20 | tr 0.7816/1.000 | val 0.8170/0.970 F1 0.970 | 154.4s *\n"}
+,{"stream_name":"stdout","time":16075.33105063,"data":"Ep  14/20 | tr 0.7801/1.000 | val 0.8135/0.968 F1 0.968 | 155.4s\n"}
+,{"stream_name":"stdout","time":16231.47634619,"data":"Ep  15/20 | tr 0.7768/1.000 | val 0.8063/0.970 F1 0.971 | 156.1s *\n"}
+,{"stream_name":"stdout","time":16385.993293161,"data":"Ep  16/20 | tr 0.7746/1.000 | val 0.8040/0.968 F1 0.968 | 154.5s\n"}
+,{"stream_name":"stdout","time":16540.063681789,"data":"Ep  17/20 | tr 0.7724/1.000 | val 0.8044/0.968 F1 0.968 | 154.1s\n"}
+,{"stream_name":"stdout","time":16695.107157679,"data":"Ep  18/20 | tr 0.7717/1.000 | val 0.8108/0.973 F1 0.973 | 155.0s *\n"}
+,{"stream_name":"stdout","time":16849.511496865,"data":"Ep  19/20 | tr 0.7706/1.000 | val 0.8013/0.970 F1 0.970 | 154.4s\n"}
+,{"stream_name":"stdout","time":17005.160423653,"data":"Ep  20/20 | tr 0.7709/1.000 | val 0.8073/0.970 F1 0.970 | 155.7s\n"}
+,{"stream_name":"stdout","time":17059.155250038,"data":"Selesai CNN_BiLSTM fold 1 seed 42 | test acc 0.6127 macro-F1 0.6159\n"}
+,{"stream_name":"stdout","time":17061.252765222,"data":"Training CNN_BiLSTM fold 3 seed 42 | epoch 1-20 dari 20 | params 14,402,543\n"}
+,{"stream_name":"stdout","time":17216.753652136,"data":"Ep   1/20 | tr 3.5854/0.094 | val 2.9750/0.345 F1 0.271 | 155.3s *\n"}
+,{"stream_name":"stdout","time":17372.25692739,"data":"Ep   2/20 | tr 2.6915/0.351 | val 2.0383/0.653 F1 0.612 | 155.5s *\n"}
+,{"stream_name":"stdout","time":17526.462969287,"data":"Ep   3/20 | tr 1.9294/0.614 | val 1.4153/0.836 F1 0.819 | 154.2s *\n"}
+,{"stream_name":"stdout","time":17680.686912667,"data":"Ep   4/20 | tr 1.4554/0.807 | val 1.0680/0.913 F1 0.904 | 154.2s *\n"}
+,{"stream_name":"stdout","time":17836.669293778,"data":"Ep   5/20 | tr 1.1649/0.902 | val 1.0200/0.908 F1 0.907 | 156.0s *\n"}
+,{"stream_name":"stdout","time":17992.211123684,"data":"Ep   6/20 | tr 1.0215/0.945 | val 0.9356/0.938 F1 0.934 | 155.5s *\n"}
+,{"stream_name":"stdout","time":18147.799635072,"data":"Ep   7/20 | tr 0.9326/0.963 | val 0.9147/0.950 F1 0.950 | 155.6s *\n"}
+,{"stream_name":"stdout","time":18301.41147842,"data":"Ep   8/20 | tr 0.8803/0.977 | val 0.8797/0.955 F1 0.949 | 153.6s\n"}
+,{"stream_name":"stdout","time":18455.056256838,"data":"Ep   9/20 | tr 0.8554/0.982 | val 0.8618/0.958 F1 0.956 | 153.7s *\n"}
+,{"stream_name":"stdout","time":18607.858253718,"data":"Ep  10/20 | tr 0.8290/0.993 | val 0.8514/0.960 F1 0.960 | 152.8s *\n"}
+,{"stream_name":"stdout","time":18761.527973482,"data":"Ep  11/20 | tr 0.8060/0.996 | val 0.8445/0.963 F1 0.960 | 153.7s\n"}
+,{"stream_name":"stdout","time":18916.166894774,"data":"Ep  12/20 | tr 0.8003/0.996 | val 0.8346/0.965 F1 0.964 | 154.6s *\n"}
+,{"stream_name":"stdout","time":19070.194072962,"data":"Ep  13/20 | tr 0.7862/1.000 | val 0.8095/0.973 F1 0.971 | 154.0s *\n"}
+,{"stream_name":"stdout","time":19224.007173845,"data":"Ep  14/20 | tr 0.7811/1.000 | val 0.8037/0.973 F1 0.972 | 153.8s *\n"}
+,{"stream_name":"stdout","time":19379.258784966,"data":"Ep  15/20 | tr 0.7788/1.000 | val 0.7975/0.983 F1 0.982 | 155.3s *\n"}
+,{"stream_name":"stdout","time":19539.854254082,"data":"Ep  16/20 | tr 0.7743/1.000 | val 0.8019/0.973 F1 0.972 | 160.6s\n"}
+,{"stream_name":"stdout","time":19703.702128619,"data":"Ep  17/20 | tr 0.7769/1.000 | val 0.7927/0.978 F1 0.977 | 163.9s\n"}
+,{"stream_name":"stdout","time":19873.911350896,"data":"Ep  18/20 | tr 0.7746/1.000 | val 0.7937/0.978 F1 0.977 | 170.2s\n"}
+,{"stream_name":"stdout","time":20040.330150814,"data":"Ep  19/20 | tr 0.7735/1.000 | val 0.7942/0.980 F1 0.980 | 166.4s\n"}
+,{"stream_name":"stdout","time":20198.37230939,"data":"Ep  20/20 | tr 0.7730/1.000 | val 0.7898/0.978 F1 0.977 | 158.0s\n"}
+,{"stream_name":"stdout","time":20252.785704502,"data":"Selesai CNN_BiLSTM fold 3 seed 42 | test acc 0.6601 macro-F1 0.6566\n"}
+,{"stream_name":"stdout","time":20254.717804109,"data":"Training BiLSTM_CTC fold 0 seed 42 | epoch 1-40 dari 40 | params 669,487\n"}
+,{"stream_name":"stdout","time":21639.068671453,"data":"Ep   1/40 | tr 21.4396/0.030 | val 4.7554/0.024 F1 0.003 | 1384.1s *\n"}
+,{"stream_name":"stdout","time":21660.069181513,"data":"Ep   2/40 | tr 4.5520/0.032 | val 4.2584/0.070 F1 0.018 | 21.0s *\n"}
+,{"stream_name":"stdout","time":21681.584983537,"data":"Ep   3/40 | tr 4.0047/0.096 | val 3.7016/0.184 F1 0.115 | 21.5s *\n"}
+,{"stream_name":"stdout","time":21703.08672309,"data":"Ep   4/40 | tr 3.5439/0.193 | val 3.3182/0.289 F1 0.215 | 21.5s *\n"}
+,{"stream_name":"stdout","time":21724.653835569,"data":"Ep   5/40 | tr 3.2076/0.276 | val 2.9972/0.376 F1 0.294 | 21.5s *\n"}
+,{"stream_name":"stdout","time":21746.505771513,"data":"Ep   6/40 | tr 2.9143/0.359 | val 2.7345/0.425 F1 0.351 | 21.9s *\n"}
+,{"stream_name":"stdout","time":21767.800017556,"data":"Ep   7/40 | tr 2.6695/0.441 | val 2.5047/0.478 F1 0.405 | 21.3s *\n"}
+,{"stream_name":"stdout","time":21789.148029146,"data":"Ep   8/40 | tr 2.4528/0.489 | val 2.3073/0.553 F1 0.502 | 21.4s *\n"}
+,{"stream_name":"stdout","time":21810.307760563,"data":"Ep   9/40 | tr 2.2516/0.534 | val 2.1236/0.580 F1 0.530 | 21.1s *\n"}
+,{"stream_name":"stdout","time":21831.592433211,"data":"Ep  10/40 | tr 2.0693/0.575 | val 1.9551/0.602 F1 0.557 | 21.3s *\n"}
+,{"stream_name":"stdout","time":21852.812940171,"data":"Ep  11/40 | tr 1.9003/0.609 | val 1.8126/0.621 F1 0.575 | 21.2s *\n"}
+,{"stream_name":"stdout","time":21874.195934631,"data":"Ep  12/40 | tr 1.7475/0.632 | val 1.6823/0.677 F1 0.632 | 21.4s *\n"}
+,{"stream_name":"stdout","time":21896.210447013,"data":"Ep  13/40 | tr 1.6242/0.674 | val 1.5511/0.670 F1 0.633 | 22.0s *\n"}
+,{"stream_name":"stdout","time":21918.209268575,"data":"Ep  14/40 | tr 1.4958/0.702 | val 1.4572/0.701 F1 0.669 | 22.0s *\n"}
+,{"stream_name":"stdout","time":21940.121170429,"data":"Ep  15/40 | tr 1.3999/0.713 | val 1.3693/0.723 F1 0.693 | 21.9s *\n"}
+,{"stream_name":"stdout","time":21962.669664056,"data":"Ep  16/40 | tr 1.3075/0.736 | val 1.2963/0.718 F1 0.688 | 22.6s\n"}
+,{"stream_name":"stdout","time":21986.829575054,"data":"Ep  17/40 | tr 1.2356/0.749 | val 1.2277/0.748 F1 0.723 | 24.1s *\n"}
+,{"stream_name":"stdout","time":22010.166310427,"data":"Ep  18/40 | tr 1.1701/0.761 | val 1.1596/0.752 F1 0.734 | 23.4s *\n"}
+,{"stream_name":"stdout","time":22033.441193555,"data":"Ep  19/40 | tr 1.1017/0.781 | val 1.1106/0.760 F1 0.745 | 23.2s *\n"}
+,{"stream_name":"stdout","time":22056.53276845,"data":"Ep  20/40 | tr 1.0480/0.782 | val 1.0609/0.767 F1 0.753 | 23.1s *\n"}
+,{"stream_name":"stdout","time":22079.852534875,"data":"Ep  21/40 | tr 0.9979/0.797 | val 1.0211/0.784 F1 0.778 | 23.3s *\n"}
+,{"stream_name":"stdout","time":22103.575751234,"data":"Ep  22/40 | tr 0.9613/0.799 | val 0.9952/0.774 F1 0.768 | 23.7s\n"}
+,{"stream_name":"stdout","time":22126.96599535,"data":"Ep  23/40 | tr 0.9224/0.812 | val 0.9554/0.794 F1 0.788 | 23.4s *\n"}
+,{"stream_name":"stdout","time":22150.38960454,"data":"Ep  24/40 | tr 0.8835/0.826 | val 0.9382/0.784 F1 0.779 | 23.4s\n"}
+,{"stream_name":"stdout","time":22174.02352787,"data":"Ep  25/40 | tr 0.8589/0.831 | val 0.9105/0.799 F1 0.795 | 23.6s *\n"}
+,{"stream_name":"stdout","time":22197.615387552,"data":"Ep  26/40 | tr 0.8326/0.835 | val 0.8897/0.796 F1 0.793 | 23.6s\n"}
+,{"stream_name":"stdout","time":22221.482614398,"data":"Ep  27/40 | tr 0.8084/0.839 | val 0.8779/0.811 F1 0.807 | 23.8s *\n"}
+,{"stream_name":"stdout","time":22244.716366006,"data":"Ep  28/40 | tr 0.7868/0.856 | val 0.8636/0.811 F1 0.808 | 23.3s *\n"}
+,{"stream_name":"stdout","time":22268.183938747,"data":"Ep  29/40 | tr 0.7713/0.853 | val 0.8509/0.799 F1 0.795 | 23.4s\n"}
+,{"stream_name":"stdout","time":22291.634224365,"data":"Ep  30/40 | tr 0.7600/0.852 | val 0.8289/0.811 F1 0.807 | 23.5s\n"}
+,{"stream_name":"stdout","time":22315.119463439,"data":"Ep  31/40 | tr 0.7474/0.851 | val 0.8246/0.813 F1 0.811 | 23.5s *\n"}
+,{"stream_name":"stdout","time":22338.331970867,"data":"Ep  32/40 | tr 0.7297/0.868 | val 0.8156/0.818 F1 0.815 | 23.2s *\n"}
+,{"stream_name":"stdout","time":22361.770345006,"data":"Ep  33/40 | tr 0.7264/0.856 | val 0.8091/0.811 F1 0.808 | 23.4s\n"}
+,{"stream_name":"stdout","time":22385.112801827,"data":"Ep  34/40 | tr 0.7219/0.863 | val 0.8022/0.811 F1 0.808 | 23.4s\n"}
+,{"stream_name":"stdout","time":22408.167637184,"data":"Ep  35/40 | tr 0.7145/0.865 | val 0.8007/0.811 F1 0.808 | 23.0s\n"}
+,{"stream_name":"stdout","time":22431.41821755,"data":"Ep  36/40 | tr 0.7079/0.858 | val 0.7989/0.806 F1 0.803 | 23.3s\n"}
+,{"stream_name":"stdout","time":22454.996576789,"data":"Ep  37/40 | tr 0.7070/0.866 | val 0.7968/0.808 F1 0.805 | 23.6s\n"}
+,{"stream_name":"stdout","time":22478.721442209,"data":"Ep  38/40 | tr 0.7062/0.862 | val 0.7957/0.808 F1 0.805 | 23.7s\n"}
+,{"stream_name":"stdout","time":22502.264263251,"data":"Ep  39/40 | tr 0.7035/0.865 | val 0.7949/0.811 F1 0.807 | 23.5s\n"}
+,{"stream_name":"stdout","time":22526.527930748,"data":"Ep  40/40 | tr 0.7042/0.866 | val 0.7949/0.808 F1 0.805 | 24.3s\n"}
+,{"stream_name":"stdout","time":22968.538454753,"data":"Selesai BiLSTM_CTC fold 0 seed 42 | test acc 0.6788 macro-F1 0.6440\n"}
+,{"stream_name":"stdout","time":22970.313319421,"data":"Training BiLSTM_CTC fold 1 seed 42 | epoch 1-40 dari 40 | params 669,487\n"}
+,{"stream_name":"stdout","time":22994.202268576,"data":"Ep   1/40 | tr 21.8179/0.036 | val 4.8326/0.045 F1 0.005 | 23.7s *\n"}
+,{"stream_name":"stdout","time":23017.482749342,"data":"Ep   2/40 | tr 4.5741/0.032 | val 4.2941/0.060 F1 0.029 | 23.3s *\n"}
+,{"stream_name":"stdout","time":23041.086551248,"data":"Ep   3/40 | tr 4.0459/0.080 | val 3.7586/0.159 F1 0.083 | 23.6s *\n"}
+,{"stream_name":"stdout","time":23064.153921531,"data":"Ep   4/40 | tr 3.6080/0.174 | val 3.3910/0.223 F1 0.146 | 23.0s *\n"}
+,{"stream_name":"stdout","time":23087.365486455,"data":"Ep   5/40 | tr 3.2826/0.246 | val 3.0995/0.295 F1 0.214 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23110.47165664,"data":"Ep   6/40 | tr 3.0090/0.326 | val 2.8389/0.387 F1 0.309 | 23.1s *\n"}
+,{"stream_name":"stdout","time":23133.685672037,"data":"Ep   7/40 | tr 2.7647/0.406 | val 2.6167/0.439 F1 0.382 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23155.652689264,"data":"Ep   8/40 | tr 2.5547/0.454 | val 2.4221/0.511 F1 0.447 | 21.9s *\n"}
+,{"stream_name":"stdout","time":23178.959955674,"data":"Ep   9/40 | tr 2.3692/0.529 | val 2.2505/0.563 F1 0.513 | 23.3s *\n"}
+,{"stream_name":"stdout","time":23202.228563017,"data":"Ep  10/40 | tr 2.1901/0.569 | val 2.0887/0.586 F1 0.537 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23225.443216352,"data":"Ep  11/40 | tr 2.0219/0.604 | val 1.9318/0.638 F1 0.598 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23248.299954946,"data":"Ep  12/40 | tr 1.8762/0.648 | val 1.8020/0.645 F1 0.605 | 22.8s *\n"}
+,{"stream_name":"stdout","time":23271.276485266,"data":"Ep  13/40 | tr 1.7445/0.662 | val 1.6866/0.692 F1 0.659 | 23.0s *\n"}
+,{"stream_name":"stdout","time":23294.185910663,"data":"Ep  14/40 | tr 1.6359/0.691 | val 1.5833/0.687 F1 0.659 | 22.9s *\n"}
+,{"stream_name":"stdout","time":23317.239439887,"data":"Ep  15/40 | tr 1.5260/0.703 | val 1.4926/0.692 F1 0.660 | 23.1s *\n"}
+,{"stream_name":"stdout","time":23340.033525457,"data":"Ep  16/40 | tr 1.4459/0.714 | val 1.4125/0.700 F1 0.672 | 22.8s *\n"}
+,{"stream_name":"stdout","time":23363.245946256,"data":"Ep  17/40 | tr 1.3694/0.733 | val 1.3397/0.732 F1 0.704 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23386.200000932,"data":"Ep  18/40 | tr 1.2931/0.746 | val 1.2897/0.710 F1 0.687 | 22.9s\n"}
+,{"stream_name":"stdout","time":23409.413604618,"data":"Ep  19/40 | tr 1.2322/0.744 | val 1.2280/0.734 F1 0.711 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23432.496676347,"data":"Ep  20/40 | tr 1.1751/0.765 | val 1.1840/0.727 F1 0.701 | 23.1s\n"}
+,{"stream_name":"stdout","time":23455.887107365,"data":"Ep  21/40 | tr 1.1195/0.778 | val 1.1352/0.747 F1 0.724 | 23.4s *\n"}
+,{"stream_name":"stdout","time":23477.805441113,"data":"Ep  22/40 | tr 1.0767/0.785 | val 1.0989/0.759 F1 0.738 | 21.9s *\n"}
+,{"stream_name":"stdout","time":23500.014507575,"data":"Ep  23/40 | tr 1.0399/0.791 | val 1.0601/0.754 F1 0.736 | 22.2s\n"}
+,{"stream_name":"stdout","time":23522.517863805,"data":"Ep  24/40 | tr 0.9956/0.801 | val 1.0404/0.752 F1 0.728 | 22.5s\n"}
+,{"stream_name":"stdout","time":23546.521812107,"data":"Ep  25/40 | tr 0.9635/0.813 | val 1.0083/0.769 F1 0.751 | 24.0s *\n"}
+,{"stream_name":"stdout","time":23570.193794011,"data":"Ep  26/40 | tr 0.9380/0.806 | val 0.9839/0.782 F1 0.767 | 23.6s *\n"}
+,{"stream_name":"stdout","time":23593.905897252,"data":"Ep  27/40 | tr 0.9132/0.809 | val 0.9675/0.769 F1 0.752 | 23.7s\n"}
+,{"stream_name":"stdout","time":23616.955564017,"data":"Ep  28/40 | tr 0.8919/0.816 | val 0.9550/0.777 F1 0.761 | 23.0s\n"}
+,{"stream_name":"stdout","time":23639.914343645,"data":"Ep  29/40 | tr 0.8738/0.824 | val 0.9331/0.782 F1 0.767 | 23.0s *\n"}
+,{"stream_name":"stdout","time":23662.859599149,"data":"Ep  30/40 | tr 0.8612/0.820 | val 0.9210/0.794 F1 0.780 | 22.9s *\n"}
+,{"stream_name":"stdout","time":23685.917581469,"data":"Ep  31/40 | tr 0.8425/0.830 | val 0.9127/0.794 F1 0.784 | 23.1s *\n"}
+,{"stream_name":"stdout","time":23708.660537475,"data":"Ep  32/40 | tr 0.8356/0.826 | val 0.9033/0.794 F1 0.782 | 22.7s\n"}
+,{"stream_name":"stdout","time":23731.433202748,"data":"Ep  33/40 | tr 0.8283/0.819 | val 0.8956/0.799 F1 0.787 | 22.8s *\n"}
+,{"stream_name":"stdout","time":23754.285549427,"data":"Ep  34/40 | tr 0.8209/0.835 | val 0.8901/0.794 F1 0.782 | 22.8s\n"}
+,{"stream_name":"stdout","time":23777.351049538,"data":"Ep  35/40 | tr 0.8124/0.837 | val 0.8868/0.799 F1 0.786 | 23.1s\n"}
+,{"stream_name":"stdout","time":23800.262638158,"data":"Ep  36/40 | tr 0.8120/0.831 | val 0.8845/0.792 F1 0.780 | 22.9s\n"}
+,{"stream_name":"stdout","time":23822.402782413,"data":"Ep  37/40 | tr 0.8070/0.834 | val 0.8831/0.794 F1 0.782 | 22.2s\n"}
+,{"stream_name":"stdout","time":23845.36452909,"data":"Ep  38/40 | tr 0.8028/0.837 | val 0.8824/0.794 F1 0.782 | 22.9s\n"}
+,{"stream_name":"stdout","time":23868.347004265,"data":"Ep  39/40 | tr 0.8031/0.840 | val 0.8819/0.799 F1 0.789 | 23.0s *\n"}
+,{"stream_name":"stdout","time":23891.029947107,"data":"Ep  40/40 | tr 0.8003/0.832 | val 0.8816/0.799 F1 0.789 | 22.7s\n"}
+,{"stream_name":"stdout","time":23903.18178219,"data":"Selesai BiLSTM_CTC fold 1 seed 42 | test acc 0.6357 macro-F1 0.6195\n"}
+,{"stream_name":"stdout","time":23904.921300781,"data":"Training BiLSTM_CTC fold 3 seed 42 | epoch 1-40 dari 40 | params 669,487\n"}
+,{"stream_name":"stdout","time":23928.394500905,"data":"Ep   1/40 | tr 22.0557/0.028 | val 4.8818/0.032 F1 0.005 | 23.2s *\n"}
+,{"stream_name":"stdout","time":23951.254876063,"data":"Ep   2/40 | tr 4.6056/0.022 | val 4.3298/0.037 F1 0.019 | 22.9s *\n"}
+,{"stream_name":"stdout","time":23974.197981333,"data":"Ep   3/40 | tr 4.0822/0.058 | val 3.7852/0.149 F1 0.081 | 22.9s *\n"}
+,{"stream_name":"stdout","time":23997.1497693,"data":"Ep   4/40 | tr 3.6232/0.173 | val 3.4055/0.258 F1 0.175 | 23.0s *\n"}
+,{"stream_name":"stdout","time":24020.516612936,"data":"Ep   5/40 | tr 3.3188/0.233 | val 3.1332/0.318 F1 0.244 | 23.3s *\n"}
+,{"stream_name":"stdout","time":24044.403258949,"data":"Ep   6/40 | tr 3.0583/0.310 | val 2.8877/0.372 F1 0.296 | 23.9s *\n"}
+,{"stream_name":"stdout","time":24067.915954593,"data":"Ep   7/40 | tr 2.8182/0.376 | val 2.6673/0.462 F1 0.391 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24091.40323697,"data":"Ep   8/40 | tr 2.6155/0.430 | val 2.4706/0.479 F1 0.410 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24114.965086981,"data":"Ep   9/40 | tr 2.4311/0.471 | val 2.2937/0.499 F1 0.432 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24138.396291276,"data":"Ep  10/40 | tr 2.2681/0.512 | val 2.1450/0.538 F1 0.479 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24161.594162198,"data":"Ep  11/40 | tr 2.1233/0.543 | val 2.0099/0.543 F1 0.482 | 23.2s *\n"}
+,{"stream_name":"stdout","time":24184.999077284,"data":"Ep  12/40 | tr 1.9910/0.566 | val 1.8965/0.571 F1 0.509 | 23.4s *\n"}
+,{"stream_name":"stdout","time":24208.350867255,"data":"Ep  13/40 | tr 1.8704/0.599 | val 1.7880/0.603 F1 0.549 | 23.3s *\n"}
+,{"stream_name":"stdout","time":24231.838215887,"data":"Ep  14/40 | tr 1.7664/0.617 | val 1.6908/0.633 F1 0.593 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24255.420899755,"data":"Ep  15/40 | tr 1.6673/0.638 | val 1.5930/0.655 F1 0.603 | 23.6s *\n"}
+,{"stream_name":"stdout","time":24278.985348093,"data":"Ep  16/40 | tr 1.5748/0.658 | val 1.5154/0.672 F1 0.629 | 23.6s *\n"}
+,{"stream_name":"stdout","time":24302.748379594,"data":"Ep  17/40 | tr 1.4961/0.666 | val 1.4550/0.665 F1 0.620 | 23.7s\n"}
+,{"stream_name":"stdout","time":24326.217124195,"data":"Ep  18/40 | tr 1.4274/0.671 | val 1.3909/0.682 F1 0.642 | 23.5s *\n"}
+,{"stream_name":"stdout","time":24349.239970767,"data":"Ep  19/40 | tr 1.3671/0.691 | val 1.3390/0.680 F1 0.644 | 23.0s *\n"}
+,{"stream_name":"stdout","time":24372.76508005,"data":"Ep  20/40 | tr 1.3077/0.708 | val 1.2817/0.705 F1 0.664 | 23.6s *\n"}
+,{"stream_name":"stdout","time":24396.832598909,"data":"Ep  21/40 | tr 1.2610/0.721 | val 1.2385/0.697 F1 0.661 | 24.0s\n"}
+,{"stream_name":"stdout","time":24419.638130776,"data":"Ep  22/40 | tr 1.2149/0.726 | val 1.2062/0.707 F1 0.676 | 22.8s *\n"}
+,{"stream_name":"stdout","time":24442.890719088,"data":"Ep  23/40 | tr 1.1771/0.734 | val 1.1732/0.732 F1 0.704 | 23.2s *\n"}
+,{"stream_name":"stdout","time":24466.340860887,"data":"Ep  24/40 | tr 1.1439/0.745 | val 1.1351/0.730 F1 0.700 | 23.5s\n"}
+,{"stream_name":"stdout","time":24490.036993255,"data":"Ep  25/40 | tr 1.1112/0.757 | val 1.1231/0.744 F1 0.718 | 23.7s *\n"}
+,{"stream_name":"stdout","time":24513.487188355,"data":"Ep  26/40 | tr 1.0786/0.763 | val 1.0913/0.739 F1 0.711 | 23.5s\n"}
+,{"stream_name":"stdout","time":24536.798893401,"data":"Ep  27/40 | tr 1.0541/0.775 | val 1.0630/0.767 F1 0.748 | 23.3s *\n"}
+,{"stream_name":"stdout","time":24560.212263868,"data":"Ep  28/40 | tr 1.0345/0.776 | val 1.0394/0.757 F1 0.738 | 23.4s\n"}
+,{"stream_name":"stdout","time":24583.605807053,"data":"Ep  29/40 | tr 1.0093/0.783 | val 1.0289/0.754 F1 0.738 | 23.4s\n"}
+,{"stream_name":"stdout","time":24607.042058878,"data":"Ep  30/40 | tr 0.9984/0.780 | val 1.0158/0.762 F1 0.747 | 23.5s\n"}
+,{"stream_name":"stdout","time":24630.200637615,"data":"Ep  31/40 | tr 0.9829/0.795 | val 1.0104/0.759 F1 0.740 | 23.1s\n"}
+,{"stream_name":"stdout","time":24653.554623725,"data":"Ep  32/40 | tr 0.9748/0.789 | val 0.9971/0.767 F1 0.753 | 23.4s *\n"}
+,{"stream_name":"stdout","time":24677.016530006,"data":"Ep  33/40 | tr 0.9661/0.799 | val 0.9957/0.777 F1 0.766 | 23.4s *\n"}
+,{"stream_name":"stdout","time":24700.552266817,"data":"Ep  34/40 | tr 0.9579/0.796 | val 0.9857/0.772 F1 0.760 | 23.6s\n"}
+,{"stream_name":"stdout","time":24723.895127384,"data":"Ep  35/40 | tr 0.9516/0.806 | val 0.9830/0.774 F1 0.762 | 23.3s\n"}
+,{"stream_name":"stdout","time":24747.209666777,"data":"Ep  36/40 | tr 0.9446/0.800 | val 0.9806/0.777 F1 0.765 | 23.3s\n"}
+,{"stream_name":"stdout","time":24770.617498726,"data":"Ep  37/40 | tr 0.9395/0.812 | val 0.9773/0.777 F1 0.765 | 23.4s\n"}
+,{"stream_name":"stdout","time":24793.875308831,"data":"Ep  38/40 | tr 0.9454/0.799 | val 0.9762/0.777 F1 0.765 | 23.3s\n"}
+,{"stream_name":"stdout","time":24817.057961316,"data":"Ep  39/40 | tr 0.9418/0.796 | val 0.9760/0.777 F1 0.765 | 23.2s\n"}
+,{"stream_name":"stdout","time":24840.396539881,"data":"Ep  40/40 | tr 0.9402/0.805 | val 0.9758/0.777 F1 0.765 | 23.4s\n"}
+,{"stream_name":"stdout","time":24853.348388169,"data":"Selesai BiLSTM_CTC fold 3 seed 42 | test acc 0.6939 macro-F1 0.6717\n"}
+,{"stream_name":"stdout","time":24855.115948882,"data":"Training SLGTformer fold 0 seed 42 | epoch 1-40 dari 40 | params 200,494\n"}
+,{"stream_name":"stdout","time":24880.198861195,"data":"Ep   1/40 | tr 3.6826/0.069 | val 3.4347/0.141 F1 0.095 | 24.9s *\n"}
+,{"stream_name":"stdout","time":24904.299181181,"data":"Ep   2/40 | tr 3.2794/0.175 | val 3.0767/0.262 F1 0.182 | 24.1s *\n"}
+,{"stream_name":"stdout","time":24928.527913324,"data":"Ep   3/40 | tr 2.9652/0.259 | val 2.8065/0.335 F1 0.271 | 24.3s *\n"}
+,{"stream_name":"stdout","time":24952.650511632,"data":"Ep   4/40 | tr 2.7299/0.319 | val 2.6161/0.396 F1 0.327 | 24.1s *\n"}
+,{"stream_name":"stdout","time":24976.567579144,"data":"Ep   5/40 | tr 2.5490/0.359 | val 2.4929/0.403 F1 0.355 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25000.219540256,"data":"Ep   6/40 | tr 2.4050/0.401 | val 2.3424/0.434 F1 0.390 | 23.6s *\n"}
+,{"stream_name":"stdout","time":25022.828559258,"data":"Ep   7/40 | tr 2.3268/0.424 | val 2.2609/0.437 F1 0.392 | 22.6s *\n"}
+,{"stream_name":"stdout","time":25045.215906834,"data":"Ep   8/40 | tr 2.1942/0.496 | val 2.1890/0.466 F1 0.430 | 22.4s *\n"}
+,{"stream_name":"stdout","time":25067.223882338,"data":"Ep   9/40 | tr 2.1402/0.496 | val 2.1021/0.519 F1 0.496 | 22.0s *\n"}
+,{"stream_name":"stdout","time":25089.443522004,"data":"Ep  10/40 | tr 2.0648/0.516 | val 2.0809/0.558 F1 0.542 | 22.2s *\n"}
+,{"stream_name":"stdout","time":25113.077339325,"data":"Ep  11/40 | tr 1.9922/0.549 | val 1.9769/0.575 F1 0.560 | 23.7s *\n"}
+,{"stream_name":"stdout","time":25137.193961004,"data":"Ep  12/40 | tr 1.9344/0.560 | val 1.9333/0.568 F1 0.552 | 24.1s\n"}
+,{"stream_name":"stdout","time":25161.083317177,"data":"Ep  13/40 | tr 1.8701/0.594 | val 1.8790/0.602 F1 0.594 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25185.480023067,"data":"Ep  14/40 | tr 1.8160/0.608 | val 1.8361/0.626 F1 0.618 | 24.4s *\n"}
+,{"stream_name":"stdout","time":25209.526328238,"data":"Ep  15/40 | tr 1.7548/0.645 | val 1.7852/0.646 F1 0.636 | 24.1s *\n"}
+,{"stream_name":"stdout","time":25233.61029042,"data":"Ep  16/40 | tr 1.7161/0.641 | val 1.7501/0.643 F1 0.633 | 24.0s\n"}
+,{"stream_name":"stdout","time":25257.501434562,"data":"Ep  17/40 | tr 1.6910/0.662 | val 1.6985/0.675 F1 0.666 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25282.021367493,"data":"Ep  18/40 | tr 1.6627/0.668 | val 1.7093/0.660 F1 0.651 | 24.5s\n"}
+,{"stream_name":"stdout","time":25306.621674462,"data":"Ep  19/40 | tr 1.6109/0.696 | val 1.6582/0.692 F1 0.689 | 24.6s *\n"}
+,{"stream_name":"stdout","time":25331.199351627,"data":"Ep  20/40 | tr 1.5962/0.693 | val 1.6467/0.697 F1 0.691 | 24.5s *\n"}
+,{"stream_name":"stdout","time":25355.055778758,"data":"Ep  21/40 | tr 1.5641/0.708 | val 1.6165/0.694 F1 0.691 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25379.351027122,"data":"Ep  22/40 | tr 1.5496/0.707 | val 1.6037/0.718 F1 0.720 | 24.3s *\n"}
+,{"stream_name":"stdout","time":25403.239263575,"data":"Ep  23/40 | tr 1.5185/0.726 | val 1.5857/0.723 F1 0.722 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25427.202591986,"data":"Ep  24/40 | tr 1.5010/0.739 | val 1.5784/0.726 F1 0.725 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25450.979792776,"data":"Ep  25/40 | tr 1.4870/0.746 | val 1.5460/0.735 F1 0.733 | 23.8s *\n"}
+,{"stream_name":"stdout","time":25474.964989713,"data":"Ep  26/40 | tr 1.4711/0.734 | val 1.5263/0.743 F1 0.737 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25498.935249991,"data":"Ep  27/40 | tr 1.4582/0.743 | val 1.5256/0.745 F1 0.744 | 24.0s *\n"}
+,{"stream_name":"stdout","time":25523.214014713,"data":"Ep  28/40 | tr 1.4405/0.761 | val 1.5358/0.731 F1 0.733 | 24.2s\n"}
+,{"stream_name":"stdout","time":25547.223313934,"data":"Ep  29/40 | tr 1.4226/0.778 | val 1.4964/0.762 F1 0.763 | 24.0s *\n"}
+,{"stream_name":"stdout","time":25571.630293612,"data":"Ep  30/40 | tr 1.4097/0.778 | val 1.4947/0.745 F1 0.746 | 24.4s\n"}
+,{"stream_name":"stdout","time":25595.582349738,"data":"Ep  31/40 | tr 1.4073/0.777 | val 1.4984/0.745 F1 0.747 | 24.0s\n"}
+,{"stream_name":"stdout","time":25620.10556574,"data":"Ep  32/40 | tr 1.3994/0.778 | val 1.4801/0.762 F1 0.763 | 24.5s\n"}
+,{"stream_name":"stdout","time":25644.520182987,"data":"Ep  33/40 | tr 1.3940/0.781 | val 1.4735/0.760 F1 0.759 | 24.5s\n"}
+,{"stream_name":"stdout","time":25668.670640357,"data":"Ep  34/40 | tr 1.3822/0.791 | val 1.4666/0.762 F1 0.763 | 24.1s *\n"}
+,{"stream_name":"stdout","time":25692.693372224,"data":"Ep  35/40 | tr 1.3797/0.789 | val 1.4690/0.765 F1 0.766 | 24.1s *\n"}
+,{"stream_name":"stdout","time":25716.665739671,"data":"Ep  36/40 | tr 1.3814/0.791 | val 1.4639/0.767 F1 0.766 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25740.632629185,"data":"Ep  37/40 | tr 1.3712/0.794 | val 1.4666/0.757 F1 0.759 | 24.0s\n"}
+,{"stream_name":"stdout","time":25765.140619654,"data":"Ep  38/40 | tr 1.3665/0.796 | val 1.4615/0.757 F1 0.758 | 24.5s\n"}
+,{"stream_name":"stdout","time":25789.262144738,"data":"Ep  39/40 | tr 1.3637/0.795 | val 1.4619/0.760 F1 0.760 | 24.2s\n"}
+,{"stream_name":"stdout","time":25813.266115055,"data":"Ep  40/40 | tr 1.3734/0.804 | val 1.4617/0.757 F1 0.758 | 24.0s\n"}
+,{"stream_name":"stdout","time":25825.407747225,"data":"Selesai SLGTformer fold 0 seed 42 | test acc 0.5873 macro-F1 0.5597\n"}
+,{"stream_name":"stdout","time":25827.161352852,"data":"Training SLGTformer fold 1 seed 42 | epoch 1-40 dari 40 | params 200,494\n"}
+,{"stream_name":"stdout","time":25851.844334057,"data":"Ep   1/40 | tr 3.6800/0.080 | val 3.4171/0.141 F1 0.092 | 24.4s *\n"}
+,{"stream_name":"stdout","time":25875.853741607,"data":"Ep   2/40 | tr 3.2674/0.178 | val 3.0547/0.283 F1 0.194 | 24.0s *\n"}
+,{"stream_name":"stdout","time":25899.745833119,"data":"Ep   3/40 | tr 2.9459/0.281 | val 2.7928/0.357 F1 0.293 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25923.564015414,"data":"Ep   4/40 | tr 2.7111/0.328 | val 2.6232/0.375 F1 0.328 | 23.9s *\n"}
+,{"stream_name":"stdout","time":25948.13216505,"data":"Ep   5/40 | tr 2.5327/0.375 | val 2.4647/0.419 F1 0.378 | 24.5s *\n"}
+,{"stream_name":"stdout","time":25972.297969293,"data":"Ep   6/40 | tr 2.3896/0.409 | val 2.3525/0.444 F1 0.416 | 24.2s *\n"}
+,{"stream_name":"stdout","time":25996.274673041,"data":"Ep   7/40 | tr 2.2679/0.464 | val 2.2290/0.447 F1 0.402 | 23.9s\n"}
+,{"stream_name":"stdout","time":26019.976189128,"data":"Ep   8/40 | tr 2.1774/0.482 | val 2.1508/0.499 F1 0.467 | 23.7s *\n"}
+,{"stream_name":"stdout","time":26044.254928501,"data":"Ep   9/40 | tr 2.0855/0.519 | val 2.0800/0.541 F1 0.517 | 24.2s *\n"}
+,{"stream_name":"stdout","time":26068.263530222,"data":"Ep  10/40 | tr 2.0357/0.543 | val 2.0276/0.573 F1 0.548 | 24.0s *\n"}
+,{"stream_name":"stdout","time":26092.084582196,"data":"Ep  11/40 | tr 1.9618/0.571 | val 1.9387/0.591 F1 0.564 | 23.8s *\n"}
+,{"stream_name":"stdout","time":26116.133845872,"data":"Ep  12/40 | tr 1.9035/0.573 | val 1.9086/0.598 F1 0.571 | 24.1s *\n"}
+,{"stream_name":"stdout","time":26140.142473808,"data":"Ep  13/40 | tr 1.8462/0.596 | val 1.8792/0.588 F1 0.557 | 24.0s\n"}
+,{"stream_name":"stdout","time":26164.039253034,"data":"Ep  14/40 | tr 1.8273/0.610 | val 1.8342/0.603 F1 0.589 | 23.9s *\n"}
+,{"stream_name":"stdout","time":26187.861644035,"data":"Ep  15/40 | tr 1.7778/0.619 | val 1.8031/0.638 F1 0.617 | 23.8s *\n"}
+,{"stream_name":"stdout","time":26211.843944871,"data":"Ep  16/40 | tr 1.7392/0.651 | val 1.7745/0.648 F1 0.624 | 24.0s *\n"}
+,{"stream_name":"stdout","time":26235.921682992,"data":"Ep  17/40 | tr 1.7042/0.652 | val 1.7473/0.655 F1 0.642 | 24.0s *\n"}
+,{"stream_name":"stdout","time":26259.621968705,"data":"Ep  18/40 | tr 1.6702/0.668 | val 1.7338/0.630 F1 0.616 | 23.7s\n"}
+,{"stream_name":"stdout","time":26282.722416704,"data":"Ep  19/40 | tr 1.6390/0.673 | val 1.7156/0.667 F1 0.651 | 23.1s *\n"}
+,{"stream_name":"stdout","time":26306.572113896,"data":"Ep  20/40 | tr 1.6178/0.684 | val 1.6809/0.682 F1 0.670 | 23.9s *\n"}
+,{"stream_name":"stdout","time":26330.600970641,"data":"Ep  21/40 | tr 1.5935/0.701 | val 1.6714/0.680 F1 0.663 | 24.0s\n"}
+,{"stream_name":"stdout","time":26354.532710906,"data":"Ep  22/40 | tr 1.5763/0.709 | val 1.6490/0.700 F1 0.686 | 24.0s *\n"}
+,{"stream_name":"stdout","time":26378.423010913,"data":"Ep  23/40 | tr 1.5571/0.713 | val 1.6437/0.695 F1 0.683 | 23.9s\n"}
+,{"stream_name":"stdout","time":26402.525016694,"data":"Ep  24/40 | tr 1.5360/0.716 | val 1.6352/0.725 F1 0.711 | 24.1s *\n"}
+,{"stream_name":"stdout","time":26426.647463552,"data":"Ep  25/40 | tr 1.5146/0.731 | val 1.6320/0.692 F1 0.678 | 24.1s\n"}
+,{"stream_name":"stdout","time":26450.401335139,"data":"Ep  26/40 | tr 1.4915/0.740 | val 1.5892/0.730 F1 0.718 | 23.8s *\n"}
+,{"stream_name":"stdout","time":26474.767529048,"data":"Ep  27/40 | tr 1.4841/0.743 | val 1.5938/0.710 F1 0.697 | 24.3s\n"}
+,{"stream_name":"stdout","time":26498.829868337,"data":"Ep  28/40 | tr 1.4812/0.741 | val 1.5834/0.737 F1 0.727 | 24.1s *\n"}
+,{"stream_name":"stdout","time":26522.888650697,"data":"Ep  29/40 | tr 1.4635/0.755 | val 1.5729/0.732 F1 0.717 | 24.0s\n"}
+,{"stream_name":"stdout","time":26546.867298467,"data":"Ep  30/40 | tr 1.4522/0.768 | val 1.5615/0.730 F1 0.716 | 24.0s\n"}
+,{"stream_name":"stdout","time":26571.400748366,"data":"Ep  31/40 | tr 1.4358/0.766 | val 1.5601/0.732 F1 0.719 | 24.5s\n"}
+,{"stream_name":"stdout","time":26593.597235892,"data":"Ep  32/40 | tr 1.4331/0.777 | val 1.5512/0.747 F1 0.734 | 22.2s *\n"}
+,{"stream_name":"stdout","time":26616.104663666,"data":"Ep  33/40 | tr 1.4246/0.779 | val 1.5527/0.737 F1 0.725 | 22.5s\n"}
+,{"stream_name":"stdout","time":26638.988684564,"data":"Ep  34/40 | tr 1.4259/0.767 | val 1.5492/0.747 F1 0.734 | 22.9s\n"}
+,{"stream_name":"stdout","time":26663.2409138,"data":"Ep  35/40 | tr 1.4220/0.777 | val 1.5451/0.742 F1 0.727 | 24.2s\n"}
+,{"stream_name":"stdout","time":26687.156838632,"data":"Ep  36/40 | tr 1.4162/0.781 | val 1.5382/0.742 F1 0.730 | 24.0s\n"}
+,{"stream_name":"stdout","time":26711.337475855,"data":"Ep  37/40 | tr 1.4009/0.784 | val 1.5391/0.744 F1 0.733 | 24.1s\n"}
+,{"stream_name":"stdout","time":26735.200653718,"data":"Ep  38/40 | tr 1.4042/0.780 | val 1.5366/0.754 F1 0.741 | 23.9s *\n"}
+,{"stream_name":"stdout","time":26759.39709619,"data":"Ep  39/40 | tr 1.4057/0.782 | val 1.5363/0.752 F1 0.740 | 24.2s\n"}
+,{"stream_name":"stdout","time":26783.920313633,"data":"Ep  40/40 | tr 1.4053/0.777 | val 1.5364/0.747 F1 0.735 | 24.6s\n"}
+,{"stream_name":"stdout","time":26796.946781062,"data":"Selesai SLGTformer fold 1 seed 42 | test acc 0.5383 macro-F1 0.5141\n"}
+,{"stream_name":"stdout","time":26798.768503157,"data":"Training SLGTformer fold 3 seed 42 | epoch 1-40 dari 40 | params 200,494\n"}
+,{"stream_name":"stdout","time":26823.454260483,"data":"Ep   1/40 | tr 3.6778/0.071 | val 3.4145/0.164 F1 0.091 | 24.5s *\n"}
+,{"stream_name":"stdout","time":26847.86207429,"data":"Ep   2/40 | tr 3.2655/0.184 | val 3.0388/0.300 F1 0.226 | 24.4s *\n"}
+,{"stream_name":"stdout","time":26872.643546238,"data":"Ep   3/40 | tr 2.9426/0.271 | val 2.7703/0.367 F1 0.293 | 24.8s *\n"}
+,{"stream_name":"stdout","time":26897.224135822,"data":"Ep   4/40 | tr 2.6994/0.327 | val 2.5643/0.409 F1 0.328 | 24.5s *\n"}
+,{"stream_name":"stdout","time":26920.232018236,"data":"Ep   5/40 | tr 2.5225/0.384 | val 2.4216/0.459 F1 0.400 | 23.0s *\n"}
+,{"stream_name":"stdout","time":26944.187476792,"data":"Ep   6/40 | tr 2.3843/0.419 | val 2.2922/0.501 F1 0.443 | 23.9s *\n"}
+,{"stream_name":"stdout","time":26968.345991466,"data":"Ep   7/40 | tr 2.2771/0.460 | val 2.2019/0.529 F1 0.482 | 24.2s *\n"}
+,{"stream_name":"stdout","time":26992.495450579,"data":"Ep   8/40 | tr 2.1886/0.492 | val 2.1215/0.546 F1 0.512 | 24.1s *\n"}
+,{"stream_name":"stdout","time":27016.366729771,"data":"Ep   9/40 | tr 2.1037/0.522 | val 2.0473/0.581 F1 0.559 | 23.9s *\n"}
+,{"stream_name":"stdout","time":27040.686737985,"data":"Ep  10/40 | tr 2.0300/0.540 | val 1.9836/0.598 F1 0.576 | 24.3s *\n"}
+,{"stream_name":"stdout","time":27064.786337946,"data":"Ep  11/40 | tr 1.9748/0.554 | val 1.9426/0.578 F1 0.564 | 24.1s\n"}
+,{"stream_name":"stdout","time":27088.747558052,"data":"Ep  12/40 | tr 1.9120/0.596 | val 1.9590/0.566 F1 0.551 | 23.9s\n"}
+,{"stream_name":"stdout","time":27112.659660479,"data":"Ep  13/40 | tr 1.8677/0.607 | val 1.8693/0.620 F1 0.604 | 24.0s *\n"}
+,{"stream_name":"stdout","time":27136.674140787,"data":"Ep  14/40 | tr 1.8323/0.620 | val 1.8171/0.643 F1 0.628 | 24.0s *\n"}
+,{"stream_name":"stdout","time":27160.597400139,"data":"Ep  15/40 | tr 1.7933/0.640 | val 1.8045/0.630 F1 0.620 | 24.0s\n"}
+,{"stream_name":"stdout","time":27185.025181799,"data":"Ep  16/40 | tr 1.7439/0.648 | val 1.7449/0.663 F1 0.649 | 24.4s *\n"}
+,{"stream_name":"stdout","time":27208.898368092,"data":"Ep  17/40 | tr 1.7007/0.670 | val 1.7301/0.643 F1 0.634 | 23.9s\n"}
+,{"stream_name":"stdout","time":27232.876021727,"data":"Ep  18/40 | tr 1.6777/0.673 | val 1.6879/0.645 F1 0.629 | 23.9s\n"}
+,{"stream_name":"stdout","time":27256.990798718,"data":"Ep  19/40 | tr 1.6373/0.693 | val 1.6808/0.658 F1 0.644 | 24.2s\n"}
+,{"stream_name":"stdout","time":27280.883549278,"data":"Ep  20/40 | tr 1.6223/0.695 | val 1.6410/0.692 F1 0.681 | 23.9s *\n"}
+,{"stream_name":"stdout","time":27304.502850397,"data":"Ep  21/40 | tr 1.6041/0.692 | val 1.6449/0.675 F1 0.655 | 23.7s\n"}
+,{"stream_name":"stdout","time":27328.281837911,"data":"Ep  22/40 | tr 1.5770/0.710 | val 1.6285/0.697 F1 0.687 | 23.7s *\n"}
+,{"stream_name":"stdout","time":27352.007871309,"data":"Ep  23/40 | tr 1.5481/0.716 | val 1.5943/0.690 F1 0.677 | 23.8s\n"}
+,{"stream_name":"stdout","time":27375.709700296,"data":"Ep  24/40 | tr 1.5243/0.734 | val 1.5731/0.702 F1 0.688 | 23.7s *\n"}
+,{"stream_name":"stdout","time":27399.452643885,"data":"Ep  25/40 | tr 1.5148/0.728 | val 1.5544/0.710 F1 0.699 | 23.8s *\n"}
+,{"stream_name":"stdout","time":27423.087231916,"data":"Ep  26/40 | tr 1.5013/0.734 | val 1.5493/0.707 F1 0.692 | 23.6s\n"}
+,{"stream_name":"stdout","time":27446.863368523,"data":"Ep  27/40 | tr 1.4734/0.750 | val 1.5463/0.715 F1 0.701 | 23.8s *\n"}
+,{"stream_name":"stdout","time":27470.372677455,"data":"Ep  28/40 | tr 1.4743/0.752 | val 1.5260/0.720 F1 0.706 | 23.5s *\n"}
+,{"stream_name":"stdout","time":27494.439059031,"data":"Ep  29/40 | tr 1.4709/0.749 | val 1.5344/0.712 F1 0.703 | 24.1s\n"}
+,{"stream_name":"stdout","time":27517.331385502,"data":"Ep  30/40 | tr 1.4570/0.754 | val 1.5157/0.732 F1 0.717 | 22.8s *\n"}
+,{"stream_name":"stdout","time":27540.974094641,"data":"Ep  31/40 | tr 1.4456/0.764 | val 1.5183/0.734 F1 0.722 | 23.7s *\n"}
+,{"stream_name":"stdout","time":27564.464090806,"data":"Ep  32/40 | tr 1.4271/0.772 | val 1.4982/0.739 F1 0.725 | 23.4s *\n"}
+,{"stream_name":"stdout","time":27587.873171158,"data":"Ep  33/40 | tr 1.4339/0.769 | val 1.5082/0.727 F1 0.715 | 23.5s\n"}
+,{"stream_name":"stdout","time":27611.601786333,"data":"Ep  34/40 | tr 1.4311/0.761 | val 1.4861/0.739 F1 0.725 | 23.7s\n"}
+,{"stream_name":"stdout","time":27635.216553859,"data":"Ep  35/40 | tr 1.4135/0.775 | val 1.4871/0.739 F1 0.728 | 23.7s *\n"}
+,{"stream_name":"stdout","time":27659.546049191,"data":"Ep  36/40 | tr 1.4110/0.773 | val 1.4850/0.739 F1 0.726 | 24.3s\n"}
+,{"stream_name":"stdout","time":27683.456123061,"data":"Ep  37/40 | tr 1.4079/0.780 | val 1.4835/0.742 F1 0.728 | 24.0s\n"}
+,{"stream_name":"stdout","time":27707.304334221,"data":"Ep  38/40 | tr 1.4069/0.773 | val 1.4841/0.737 F1 0.722 | 23.8s\n"}
+,{"stream_name":"stdout","time":27730.807892219,"data":"Ep  39/40 | tr 1.4085/0.765 | val 1.4846/0.742 F1 0.729 | 23.5s *\n"}
+,{"stream_name":"stdout","time":27754.485287649,"data":"Ep  40/40 | tr 1.4058/0.778 | val 1.4839/0.739 F1 0.725 | 23.6s\n"}
+,{"stream_name":"stdout","time":27766.698531142,"data":"Selesai SLGTformer fold 3 seed 42 | test acc 0.5479 macro-F1 0.5283\n"}
+,{"stream_name":"stdout","time":27766.995476086,"data":"     model  accuracy  accuracy_std  macro_f1  macro_f1_std  weighted_f1   params  inference_ms  runs\n"}
+,{"stream_name":"stdout","time":27766.995515743,"data":" VideoSwin    0.6793        0.0971    0.6622        0.0949       0.6608 27885844         63.58     3\n"}
+,{"stream_name":"stdout","time":27766.995521647,"data":"BiLSTM_CTC    0.6694        0.0302    0.6451        0.0261       0.6435   669487          0.13     3\n"}
+,{"stream_name":"stdout","time":27766.99552606,"data":"CNN_BiLSTM    0.5814        0.0982    0.5771        0.1044       0.5771 14402543         15.19     3\n"}
+,{"stream_name":"stdout","time":27766.995530297,"data":"SLGTformer    0.5579        0.0260    0.5340        0.0233       0.5346   200494          0.31     3\n"}
+,{"stream_name":"stdout","time":27766.995534182,"data":"\n"}
+,{"stream_name":"stdout","time":27766.995538015,"data":"Macro-F1 per fold:\n"}
+,{"stream_name":"stdout","time":27766.995541767,"data":"fold             0       1       3\n"}
+,{"stream_name":"stdout","time":27766.995545406,"data":"model                             \n"}
+,{"stream_name":"stdout","time":27766.995549092,"data":"BiLSTM_CTC  0.6440  0.6195  0.6717\n"}
+,{"stream_name":"stdout","time":27766.995552855,"data":"CNN_BiLSTM  0.4589  0.6159  0.6566\n"}
+,{"stream_name":"stdout","time":27766.995556463,"data":"SLGTformer  0.5597  0.5141  0.5283\n"}
+,{"stream_name":"stdout","time":27766.995560269,"data":"VideoSwin   0.5545  0.6986  0.7334\n"}
+,{"stream_name":"stdout","time":27766.995563923,"data":"\n"}
+,{"stream_name":"stdout","time":27766.995567492,"data":"Disimpan: /kaggle/working/hasil_perbandingan.csv\n"}
+,{"stream_name":"stdout","time":27768.710946424,"data":"=== BiLSTM_CTC (fold 3) ===\n"}
+,{"stream_name":"stdout","time":27768.710978995,"data":"               precision    recall  f1-score   support\n"}
+,{"stream_name":"stdout","time":27768.710983776,"data":"\n"}
+,{"stream_name":"stdout","time":27768.710987122,"data":"            A       1.00      0.65      0.79        20\n"}
+,{"stream_name":"stdout","time":27768.710990468,"data":"            B       0.76      0.95      0.84        20\n"}
+,{"stream_name":"stdout","time":27768.710993681,"data":"            C       0.65      0.68      0.67        19\n"}
+,{"stream_name":"stdout","time":27768.71099697,"data":"            D       0.71      1.00      0.83        20\n"}
+,{"stream_name":"stdout","time":27768.711000086,"data":"            E       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27768.711003576,"data":"            F       0.86      0.60      0.71        20\n"}
+,{"stream_name":"stdout","time":27768.711007234,"data":"            G       0.86      0.90      0.88        20\n"}
+,{"stream_name":"stdout","time":27768.711010576,"data":"            H       0.82      0.90      0.86        20\n"}
+,{"stream_name":"stdout","time":27768.71101423,"data":"            I       0.58      0.70      0.64        20\n"}
+,{"stream_name":"stdout","time":27768.711017391,"data":"            J       0.80      0.80      0.80        20\n"}
+,{"stream_name":"stdout","time":27768.711020582,"data":"            K       0.89      0.40      0.55        20\n"}
+,{"stream_name":"stdout","time":27768.711023951,"data":"            L       0.75      0.75      0.75        20\n"}
+,{"stream_name":"stdout","time":27768.711027634,"data":"            M       0.56      0.75      0.64        20\n"}
+,{"stream_name":"stdout","time":27768.711031029,"data":"            N       0.73      0.40      0.52        20\n"}
+,{"stream_name":"stdout","time":27768.711034773,"data":"            O       0.83      1.00      0.91        20\n"}
+,{"stream_name":"stdout","time":27768.71103872,"data":"            P       1.00      0.60      0.75        20\n"}
+,{"stream_name":"stdout","time":27768.711043303,"data":"            Q       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27768.711079856,"data":"            R       0.32      0.95      0.48        20\n"}
+,{"stream_name":"stdout","time":27768.711084505,"data":"            S       0.91      1.00      0.95        20\n"}
+,{"stream_name":"stdout","time":27768.711088683,"data":"            T       0.54      0.95      0.69        20\n"}
+,{"stream_name":"stdout","time":27768.711092893,"data":"            U       0.80      1.00      0.89        20\n"}
+,{"stream_name":"stdout","time":27768.71109718,"data":"            V       0.80      1.00      0.89        20\n"}
+,{"stream_name":"stdout","time":27768.711101669,"data":"            W       0.95      1.00      0.98        20\n"}
+,{"stream_name":"stdout","time":27768.71110591,"data":"            X       0.76      0.80      0.78        20\n"}
+,{"stream_name":"stdout","time":27768.711110076,"data":"            Y       0.68      0.75      0.71        20\n"}
+,{"stream_name":"stdout","time":27768.711113769,"data":"            Z       0.73      0.95      0.83        20\n"}
+,{"stream_name":"stdout","time":27768.711117426,"data":"         adik       0.73      0.80      0.76        20\n"}
+,{"stream_name":"stdout","time":27768.711121051,"data":"        bapak       0.31      0.20      0.24        20\n"}
+,{"stream_name":"stdout","time":27768.711124709,"data":"      belajar       0.18      0.10      0.13        20\n"}
+,{"stream_name":"stdout","time":27768.711128403,"data":"         halo       0.67      0.10      0.17        20\n"}
+,{"stream_name":"stdout","time":27768.711132565,"data":"          ibu       0.70      0.37      0.48        19\n"}
+,{"stream_name":"stdout","time":27768.711137409,"data":"        kakak       0.62      0.50      0.56        20\n"}
+,{"stream_name":"stdout","time":27768.711141822,"data":"         maaf       0.88      0.75      0.81        20\n"}
+,{"stream_name":"stdout","time":27768.711145985,"data":"        makan       0.73      0.80      0.76        20\n"}
+,{"stream_name":"stdout","time":27768.71115019,"data":"        minum       0.80      0.20      0.32        20\n"}
+,{"stream_name":"stdout","time":27768.711156487,"data":"    sama sama       1.00      0.95      0.97        20\n"}
+,{"stream_name":"stdout","time":27768.711160587,"data":"      sekolah       0.91      1.00      0.95        20\n"}
+,{"stream_name":"stdout","time":27768.711164656,"data":"selamat malam       0.36      0.50      0.42        20\n"}
+,{"stream_name":"stdout","time":27768.711168811,"data":" selamat pagi       0.30      0.30      0.30        20\n"}
+,{"stream_name":"stdout","time":27768.711173055,"data":"selamat siang       0.48      0.55      0.51        20\n"}
+,{"stream_name":"stdout","time":27768.711177497,"data":" selamat sore       0.70      0.70      0.70        20\n"}
+,{"stream_name":"stdout","time":27768.711181954,"data":"        teman       1.00      0.15      0.26        20\n"}
+,{"stream_name":"stdout","time":27768.711186312,"data":"  terimakasih       1.00      0.70      0.82        20\n"}
+,{"stream_name":"stdout","time":27768.711190631,"data":"        tidak       0.46      0.85      0.60        20\n"}
+,{"stream_name":"stdout","time":27768.711194755,"data":"       tolong       0.00      0.00      0.00        20\n"}
+,{"stream_name":"stdout","time":27768.71119845,"data":"           ya       0.72      0.90      0.80        20\n"}
+,{"stream_name":"stdout","time":27768.711202122,"data":"\n"}
+,{"stream_name":"stdout","time":27768.711205598,"data":"     accuracy                           0.69       918\n"}
+,{"stream_name":"stdout","time":27768.711209157,"data":"    macro avg       0.71      0.69      0.67       918\n"}
+,{"stream_name":"stdout","time":27768.711213388,"data":" weighted avg       0.71      0.69      0.67       918\n"}
+,{"stream_name":"stdout","time":27768.711222568,"data":"\n"}
+,{"stream_name":"stdout","time":27768.711227365,"data":"Kelas terlemah: tolong (F1 0.0000)\n"}
+,{"stream_name":"stdout","time":27770.024329818,"data":"=== CNN_BiLSTM (fold 3) ===\n"}
+,{"stream_name":"stdout","time":27770.024365601,"data":"               precision    recall  f1-score   support\n"}
+,{"stream_name":"stdout","time":27770.024371307,"data":"\n"}
+,{"stream_name":"stdout","time":27770.024375604,"data":"            A       1.00      0.95      0.97        20\n"}
+,{"stream_name":"stdout","time":27770.024379847,"data":"            B       0.91      1.00      0.95        20\n"}
+,{"stream_name":"stdout","time":27770.024383489,"data":"            C       0.48      0.53      0.50        19\n"}
+,{"stream_name":"stdout","time":27770.024387396,"data":"            D       0.95      1.00      0.98        20\n"}
+,{"stream_name":"stdout","time":27770.024391296,"data":"            E       0.91      1.00      0.95        20\n"}
+,{"stream_name":"stdout","time":27770.024395404,"data":"            F       0.83      1.00      0.91        20\n"}
+,{"stream_name":"stdout","time":27770.02439909,"data":"            G       0.95      0.90      0.92        20\n"}
+,{"stream_name":"stdout","time":27770.024402922,"data":"            H       0.90      0.95      0.93        20\n"}
+,{"stream_name":"stdout","time":27770.024416139,"data":"            I       0.76      0.95      0.84        20\n"}
+,{"stream_name":"stdout","time":27770.024421234,"data":"            J       0.12      0.90      0.21        20\n"}
+,{"stream_name":"stdout","time":27770.024425799,"data":"            K       1.00      0.90      0.95        20\n"}
+,{"stream_name":"stdout","time":27770.024429828,"data":"            L       0.79      0.95      0.86        20\n"}
+,{"stream_name":"stdout","time":27770.024434259,"data":"            M       0.63      0.60      0.62        20\n"}
+,{"stream_name":"stdout","time":27770.024438091,"data":"            N       0.76      0.65      0.70        20\n"}
+,{"stream_name":"stdout","time":27770.024442574,"data":"            O       0.40      0.95      0.56        20\n"}
+,{"stream_name":"stdout","time":27770.024447437,"data":"            P       0.95      0.95      0.95        20\n"}
+,{"stream_name":"stdout","time":27770.024451853,"data":"            Q       0.91      1.00      0.95        20\n"}
+,{"stream_name":"stdout","time":27770.024456314,"data":"            R       0.59      0.95      0.73        20\n"}
+,{"stream_name":"stdout","time":27770.024460313,"data":"            S       0.87      1.00      0.93        20\n"}
+,{"stream_name":"stdout","time":27770.024464257,"data":"            T       0.84      0.80      0.82        20\n"}
+,{"stream_name":"stdout","time":27770.024468059,"data":"            U       0.90      0.90      0.90        20\n"}
+,{"stream_name":"stdout","time":27770.024471741,"data":"            V       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27770.024475548,"data":"            W       1.00      0.95      0.97        20\n"}
+,{"stream_name":"stdout","time":27770.024479257,"data":"            X       0.86      0.90      0.88        20\n"}
+,{"stream_name":"stdout","time":27770.024483197,"data":"            Y       0.85      0.85      0.85        20\n"}
+,{"stream_name":"stdout","time":27770.024487174,"data":"            Z       0.33      0.75      0.46        20\n"}
+,{"stream_name":"stdout","time":27770.024491103,"data":"         adik       0.00      0.00      0.00        20\n"}
+,{"stream_name":"stdout","time":27770.024494896,"data":"        bapak       1.00      0.50      0.67        20\n"}
+,{"stream_name":"stdout","time":27770.024498537,"data":"      belajar       1.00      0.95      0.97        20\n"}
+,{"stream_name":"stdout","time":27770.024519399,"data":"         halo       0.31      0.25      0.28        20\n"}
+,{"stream_name":"stdout","time":27770.02452379,"data":"          ibu       1.00      0.26      0.42        19\n"}
+,{"stream_name":"stdout","time":27770.024527539,"data":"        kakak       1.00      0.10      0.18        20\n"}
+,{"stream_name":"stdout","time":27770.02453146,"data":"         maaf       0.50      0.05      0.09        20\n"}
+,{"stream_name":"stdout","time":27770.024535357,"data":"        makan       0.36      0.25      0.29        20\n"}
+,{"stream_name":"stdout","time":27770.024539051,"data":"        minum       0.75      0.15      0.25        20\n"}
+,{"stream_name":"stdout","time":27770.024546146,"data":"    sama sama       1.00      0.15      0.26        20\n"}
+,{"stream_name":"stdout","time":27770.024550177,"data":"      sekolah       0.50      0.70      0.58        20\n"}
+,{"stream_name":"stdout","time":27770.024554415,"data":"selamat malam       0.67      0.10      0.17        20\n"}
+,{"stream_name":"stdout","time":27770.02455847,"data":" selamat pagi       0.77      0.50      0.61        20\n"}
+,{"stream_name":"stdout","time":27770.024562477,"data":"selamat siang       1.00      0.20      0.33        20\n"}
+,{"stream_name":"stdout","time":27770.024566435,"data":" selamat sore       1.00      0.55      0.71        20\n"}
+,{"stream_name":"stdout","time":27770.024570294,"data":"        teman       1.00      0.30      0.46        20\n"}
+,{"stream_name":"stdout","time":27770.024574183,"data":"  terimakasih       1.00      0.30      0.46        20\n"}
+,{"stream_name":"stdout","time":27770.024578234,"data":"        tidak       0.87      0.65      0.74        20\n"}
+,{"stream_name":"stdout","time":27770.02458228,"data":"       tolong       1.00      0.55      0.71        20\n"}
+,{"stream_name":"stdout","time":27770.024586246,"data":"           ya       1.00      0.55      0.71        20\n"}
+,{"stream_name":"stdout","time":27770.024590254,"data":"\n"}
+,{"stream_name":"stdout","time":27770.02459398,"data":"     accuracy                           0.66       918\n"}
+,{"stream_name":"stdout","time":27770.024597994,"data":"    macro avg       0.79      0.66      0.66       918\n"}
+,{"stream_name":"stdout","time":27770.024601954,"data":" weighted avg       0.79      0.66      0.66       918\n"}
+,{"stream_name":"stdout","time":27770.024605949,"data":"\n"}
+,{"stream_name":"stdout","time":27770.024609766,"data":"Kelas terlemah: adik (F1 0.0000)\n"}
+,{"stream_name":"stdout","time":27771.709235478,"data":"=== SLGTformer (fold 0) ===\n"}
+,{"stream_name":"stdout","time":27771.709280739,"data":"               precision    recall  f1-score   support\n"}
+,{"stream_name":"stdout","time":27771.709286712,"data":"\n"}
+,{"stream_name":"stdout","time":27771.709290984,"data":"            A       0.43      0.83      0.57        18\n"}
+,{"stream_name":"stdout","time":27771.709294833,"data":"            B       0.88      0.79      0.83        19\n"}
+,{"stream_name":"stdout","time":27771.709298878,"data":"            C       0.34      0.94      0.50        17\n"}
+,{"stream_name":"stdout","time":27771.709302739,"data":"            D       0.46      0.67      0.55        18\n"}
+,{"stream_name":"stdout","time":27771.709306521,"data":"            E       0.47      0.94      0.63        18\n"}
+,{"stream_name":"stdout","time":27771.709310516,"data":"            F       0.79      0.65      0.71        17\n"}
+,{"stream_name":"stdout","time":27771.709314404,"data":"            G       0.50      0.88      0.64        17\n"}
+,{"stream_name":"stdout","time":27771.709318347,"data":"            H       0.00      0.00      0.00        18\n"}
+,{"stream_name":"stdout","time":27771.709338869,"data":"            I       0.14      0.06      0.08        17\n"}
+,{"stream_name":"stdout","time":27771.709343273,"data":"            J       0.50      0.17      0.25        18\n"}
+,{"stream_name":"stdout","time":27771.709347027,"data":"            K       1.00      1.00      1.00        17\n"}
+,{"stream_name":"stdout","time":27771.709350872,"data":"            L       0.58      0.61      0.59        18\n"}
+,{"stream_name":"stdout","time":27771.709354781,"data":"            M       0.58      0.78      0.67        18\n"}
+,{"stream_name":"stdout","time":27771.709358652,"data":"            N       0.43      0.17      0.24        18\n"}
+,{"stream_name":"stdout","time":27771.709362734,"data":"            O       0.47      0.50      0.48        16\n"}
+,{"stream_name":"stdout","time":27771.709366507,"data":"            P       0.43      0.30      0.35        20\n"}
+,{"stream_name":"stdout","time":27771.709370389,"data":"            Q       0.65      0.76      0.70        17\n"}
+,{"stream_name":"stdout","time":27771.709374304,"data":"            R       0.50      0.38      0.43        16\n"}
+,{"stream_name":"stdout","time":27771.709378155,"data":"            S       0.75      0.32      0.44        19\n"}
+,{"stream_name":"stdout","time":27771.709381987,"data":"            T       0.62      0.72      0.67        18\n"}
+,{"stream_name":"stdout","time":27771.709385784,"data":"            U       0.93      0.82      0.88        17\n"}
+,{"stream_name":"stdout","time":27771.709389729,"data":"            V       0.64      0.80      0.71        20\n"}
+,{"stream_name":"stdout","time":27771.709393627,"data":"            W       0.61      0.88      0.72        16\n"}
+,{"stream_name":"stdout","time":27771.709398029,"data":"            X       0.50      0.39      0.44        18\n"}
+,{"stream_name":"stdout","time":27771.709402314,"data":"            Y       0.64      0.41      0.50        17\n"}
+,{"stream_name":"stdout","time":27771.709406501,"data":"            Z       0.67      0.24      0.35        17\n"}
+,{"stream_name":"stdout","time":27771.709410485,"data":"         adik       0.82      0.90      0.86        20\n"}
+,{"stream_name":"stdout","time":27771.709414301,"data":"        bapak       0.80      0.21      0.33        19\n"}
+,{"stream_name":"stdout","time":27771.709418431,"data":"      belajar       0.35      0.30      0.32        20\n"}
+,{"stream_name":"stdout","time":27771.709422398,"data":"         halo       0.50      0.58      0.54        19\n"}
+,{"stream_name":"stdout","time":27771.709426384,"data":"          ibu       0.68      0.75      0.71        20\n"}
+,{"stream_name":"stdout","time":27771.709430292,"data":"        kakak       0.75      0.75      0.75        20\n"}
+,{"stream_name":"stdout","time":27771.709434493,"data":"         maaf       0.50      0.70      0.58        20\n"}
+,{"stream_name":"stdout","time":27771.7094382,"data":"        makan       0.91      0.50      0.65        20\n"}
+,{"stream_name":"stdout","time":27771.709442201,"data":"        minum       0.54      0.35      0.42        20\n"}
+,{"stream_name":"stdout","time":27771.709448147,"data":"    sama sama       0.48      0.80      0.60        20\n"}
+,{"stream_name":"stdout","time":27771.709452583,"data":"      sekolah       0.79      0.75      0.77        20\n"}
+,{"stream_name":"stdout","time":27771.709456455,"data":"selamat malam       0.46      0.55      0.50        20\n"}
+,{"stream_name":"stdout","time":27771.709471348,"data":" selamat pagi       0.90      0.45      0.60        20\n"}
+,{"stream_name":"stdout","time":27771.709475984,"data":"selamat siang       0.88      0.70      0.78        20\n"}
+,{"stream_name":"stdout","time":27771.709479847,"data":" selamat sore       0.53      0.95      0.68        20\n"}
+,{"stream_name":"stdout","time":27771.709490358,"data":"        teman       0.00      0.00      0.00        19\n"}
+,{"stream_name":"stdout","time":27771.709494413,"data":"  terimakasih       0.88      0.70      0.78        20\n"}
+,{"stream_name":"stdout","time":27771.709498338,"data":"        tidak       0.36      0.40      0.38        20\n"}
+,{"stream_name":"stdout","time":27771.709502431,"data":"       tolong       0.58      0.78      0.67        18\n"}
+,{"stream_name":"stdout","time":27771.709506384,"data":"           ya       0.89      0.89      0.89        19\n"}
+,{"stream_name":"stdout","time":27771.709510476,"data":"\n"}
+,{"stream_name":"stdout","time":27771.709514258,"data":"     accuracy                           0.59       853\n"}
+,{"stream_name":"stdout","time":27771.709518074,"data":"    macro avg       0.59      0.59      0.56       853\n"}
+,{"stream_name":"stdout","time":27771.709521729,"data":" weighted avg       0.59      0.59      0.56       853\n"}
+,{"stream_name":"stdout","time":27771.709525526,"data":"\n"}
+,{"stream_name":"stdout","time":27771.709529274,"data":"Kelas terlemah: H (F1 0.0000)\n"}
+,{"stream_name":"stdout","time":27772.886971544,"data":"=== VideoSwin (fold 3) ===\n"}
+,{"stream_name":"stdout","time":27772.887002647,"data":"               precision    recall  f1-score   support\n"}
+,{"stream_name":"stdout","time":27772.887007901,"data":"\n"}
+,{"stream_name":"stdout","time":27772.887013001,"data":"            A       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27772.887024983,"data":"            B       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27772.887027702,"data":"            C       0.49      1.00      0.66        19\n"}
+,{"stream_name":"stdout","time":27772.887030213,"data":"            D       0.71      1.00      0.83        20\n"}
+,{"stream_name":"stdout","time":27772.887032623,"data":"            E       0.80      1.00      0.89        20\n"}
+,{"stream_name":"stdout","time":27772.887035011,"data":"            F       0.95      1.00      0.98        20\n"}
+,{"stream_name":"stdout","time":27772.887037312,"data":"            G       0.87      1.00      0.93        20\n"}
+,{"stream_name":"stdout","time":27772.887039699,"data":"            H       0.95      0.95      0.95        20\n"}
+,{"stream_name":"stdout","time":27772.887042035,"data":"            I       0.57      0.80      0.67        20\n"}
+,{"stream_name":"stdout","time":27772.887044338,"data":"            J       0.41      0.70      0.52        20\n"}
+,{"stream_name":"stdout","time":27772.887046735,"data":"            K       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27772.887049097,"data":"            L       0.87      1.00      0.93        20\n"}
+,{"stream_name":"stdout","time":27772.887051369,"data":"            M       0.73      0.40      0.52        20\n"}
+,{"stream_name":"stdout","time":27772.887053657,"data":"            N       0.69      1.00      0.82        20\n"}
+,{"stream_name":"stdout","time":27772.887055939,"data":"            O       0.49      0.90      0.63        20\n"}
+,{"stream_name":"stdout","time":27772.887058319,"data":"            P       1.00      0.75      0.86        20\n"}
+,{"stream_name":"stdout","time":27772.887060613,"data":"            Q       0.93      0.70      0.80        20\n"}
+,{"stream_name":"stdout","time":27772.887062903,"data":"            R       0.57      1.00      0.73        20\n"}
+,{"stream_name":"stdout","time":27772.887065212,"data":"            S       0.77      1.00      0.87        20\n"}
+,{"stream_name":"stdout","time":27772.887067511,"data":"            T       0.95      1.00      0.98        20\n"}
+,{"stream_name":"stdout","time":27772.887069793,"data":"            U       0.87      1.00      0.93        20\n"}
+,{"stream_name":"stdout","time":27772.887099311,"data":"            V       0.87      1.00      0.93        20\n"}
+,{"stream_name":"stdout","time":27772.887103846,"data":"            W       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27772.887107769,"data":"            X       1.00      0.90      0.95        20\n"}
+,{"stream_name":"stdout","time":27772.887112431,"data":"            Y       0.64      0.90      0.75        20\n"}
+,{"stream_name":"stdout","time":27772.887115649,"data":"            Z       0.61      0.85      0.71        20\n"}
+,{"stream_name":"stdout","time":27772.88711911,"data":"         adik       0.90      0.45      0.60        20\n"}
+,{"stream_name":"stdout","time":27772.887122484,"data":"        bapak       1.00      0.15      0.26        20\n"}
+,{"stream_name":"stdout","time":27772.887125721,"data":"      belajar       1.00      0.80      0.89        20\n"}
+,{"stream_name":"stdout","time":27772.887129155,"data":"         halo       0.36      0.20      0.26        20\n"}
+,{"stream_name":"stdout","time":27772.887132381,"data":"          ibu       1.00      0.58      0.73        19\n"}
+,{"stream_name":"stdout","time":27772.887135744,"data":"        kakak       1.00      0.30      0.46        20\n"}
+,{"stream_name":"stdout","time":27772.88713907,"data":"         maaf       0.00      0.00      0.00        20\n"}
+,{"stream_name":"stdout","time":27772.887142525,"data":"        makan       0.75      0.60      0.67        20\n"}
+,{"stream_name":"stdout","time":27772.887145611,"data":"        minum       0.80      0.40      0.53        20\n"}
+,{"stream_name":"stdout","time":27772.887150746,"data":"    sama sama       1.00      1.00      1.00        20\n"}
+,{"stream_name":"stdout","time":27772.887154844,"data":"      sekolah       0.72      0.90      0.80        20\n"}
+,{"stream_name":"stdout","time":27772.887159451,"data":"selamat malam       0.60      0.60      0.60        20\n"}
+,{"stream_name":"stdout","time":27772.887163707,"data":" selamat pagi       0.43      0.90      0.58        20\n"}
+,{"stream_name":"stdout","time":27772.887167456,"data":"selamat siang       0.52      0.55      0.54        20\n"}
+,{"stream_name":"stdout","time":27772.887170752,"data":" selamat sore       0.93      0.70      0.80        20\n"}
+,{"stream_name":"stdout","time":27772.887174394,"data":"        teman       1.00      0.45      0.62        20\n"}
+,{"stream_name":"stdout","time":27772.887177905,"data":"  terimakasih       0.83      0.75      0.79        20\n"}
+,{"stream_name":"stdout","time":27772.887181353,"data":"        tidak       0.85      0.55      0.67        20\n"}
+,{"stream_name":"stdout","time":27772.887184829,"data":"       tolong       1.00      0.15      0.26        20\n"}
+,{"stream_name":"stdout","time":27772.887188204,"data":"           ya       0.89      0.85      0.87        20\n"}
+,{"stream_name":"stdout","time":27772.887191655,"data":"\n"}
+,{"stream_name":"stdout","time":27772.887195061,"data":"     accuracy                           0.75       918\n"}
+,{"stream_name":"stdout","time":27772.887198627,"data":"    macro avg       0.79      0.75      0.73       918\n"}
+,{"stream_name":"stdout","time":27772.88720216,"data":" weighted avg       0.79      0.75      0.73       918\n"}
+,{"stream_name":"stdout","time":27772.887205539,"data":"\n"}
+,{"stream_name":"stdout","time":27772.887208774,"data":"Kelas terlemah: maaf (F1 0.0000)\n"}
+,{"stream_name":"stdout","time":27772.887212654,"data":"\n"}
+,{"stream_name":"stdout","time":27772.88721636,"data":"Error analysis disimpan: /kaggle/working/error_analysis.csv\n"}
+,{"stream_name":"stdout","time":27773.088610716,"data":"Fold 0 | VideoSwin + BiLSTM_CTC | alpha 0.65 | val F1 0.9903 | test acc 0.6717 F1 0.6558\n"}
+,{"stream_name":"stdout","time":27773.088661887,"data":"Fold 1 | VideoSwin + BiLSTM_CTC | alpha 0.75 | val F1 0.9924 | test acc 0.7648 F1 0.7534\n"}
+,{"stream_name":"stdout","time":27773.128399003,"data":"Fold 3 | VideoSwin + BiLSTM_CTC | alpha 0.90 | val F1 0.9824 | test acc 0.7614 F1 0.7398\n"}
+,{"stream_name":"stdout","time":27773.128421548,"data":"\n"}
+,{"stream_name":"stdout","time":27773.128425848,"data":"Fusion disimpan: /kaggle/working/fusion_summary.csv\n"}
+,{"stream_name":"stdout","time":27773.242583381,"data":"Export: model_BiLSTM_CTC.pth | fold 3 | subjek trisha\n"}
+,{"stream_name":"stdout","time":27773.328943803,"data":"Export: model_CNN_BiLSTM.pth | fold 3 | subjek trisha\n"}
+,{"stream_name":"stdout","time":27773.328966653,"data":"Export: model_SLGTformer.pth | fold 0 | subjek ian\n"}
+,{"stream_name":"stdout","time":27773.328972094,"data":"Export: model_VideoSwin.pth | fold 3 | subjek trisha\n"}
+,{"stream_name":"stdout","time":27773.328976432,"data":"Export: model_arch.py\n"}
+,{"stream_name":"stdout","time":27773.328980668,"data":"Deploy bundle siap di /kaggle/working/deploy_bundle\n"}
+,{"stream_name":"stdout","time":27773.442192832,"data":"Export fold 0 : BiLSTM_CTC, CNN_BiLSTM, SLGTformer, VideoSwin\n"}
+,{"stream_name":"stdout","time":27773.464610081,"data":"Export fold 1 : BiLSTM_CTC, CNN_BiLSTM, SLGTformer, VideoSwin\n"}
+,{"stream_name":"stdout","time":27773.52429787,"data":"Export fold 3 : BiLSTM_CTC, CNN_BiLSTM, SLGTformer, VideoSwin\n"}
+,{"stream_name":"stdout","time":27773.524318922,"data":"Export per fold: {'0': ['BiLSTM_CTC', 'CNN_BiLSTM', 'SLGTformer', 'VideoSwin'], '1': ['BiLSTM_CTC', 'CNN_BiLSTM', 'SLGTformer', 'VideoSwin'], '3': ['BiLSTM_CTC', 'CNN_BiLSTM', 'SLGTformer', 'VideoSwin']}\n"}
+,{"stream_name":"stdout","time":27773.654978139,"data":"Sumber bundle: ['/kaggle/working/deploy_bundle']\n"}
+,{"stream_name":"stdout","time":27773.704301497,"data":"Model tergabung: ['BiLSTM_CTC', 'CNN_BiLSTM', 'SLGTformer', 'VideoSwin']\n"}
+,{"stream_name":"stdout","time":27773.704326705,"data":"Model belum ada: ['3DCNN', 'STARK']\n"}
+,{"stream_name":"stdout","time":27773.704331287,"data":"Bundle gabungan siap di /kaggle/working/deploy_bundle_merged\n"}
+,{"stream_name":"stdout","time":27773.817688714,"data":"Split hash ditemukan: ['e7d18f5669a333272a4e1682e88454ac']\n"}
+,{"stream_name":"stdout","time":27773.817716662,"data":"     model  accuracy  macro_f1  runs\n"}
+,{"stream_name":"stdout","time":27773.817721543,"data":" VideoSwin    0.6793    0.6622     3\n"}
+,{"stream_name":"stdout","time":27773.817725639,"data":"BiLSTM_CTC    0.6694    0.6451     3\n"}
+,{"stream_name":"stdout","time":27773.817729692,"data":"CNN_BiLSTM    0.5814    0.5771     3\n"}
+,{"stream_name":"stdout","time":27773.817733828,"data":"SLGTformer    0.5579    0.5340     3\n"}
+,{"stream_name":"stdout","time":27773.817738016,"data":"Hasil gabungan disimpan: /kaggle/working/merged_perbandingan.csv\n"}
+,{"stream_name":"stderr","time":27780.917174152,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27780.917226033,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27781.124715488,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27781.124745473,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27782.004326344,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27782.168476681,"data":"[NbConvertApp] Writing 1223325 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27784.927638094,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27785.864104329,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":27785.864142958,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27785.864589189,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27785.864844774,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27785.865073819,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27785.865233043,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":27785.865487452,"data":"[NbConvertApp] Writing 688241 bytes to __results__.html\n"}
+]

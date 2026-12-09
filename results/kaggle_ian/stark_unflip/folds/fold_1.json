@@ -1,0 +1,30 @@
+{
+  "model": "STARK",
+  "fold": 1,
+  "seed": 42,
+  "mode": "keypoint",
+  "kind": "cls",
+  "status": "done",
+  "split_hash": "b4ae3bbd049548c36d42c030408ddcc0",
+  "params": 421934,
+  "inference_ms": 0.17457602499746372,
+  "best_val_macro_f1": 0.9466245877034679,
+  "val_accuracy": 0.9478908188585607,
+  "val_macro_f1": 0.9466245877034679,
+  "test_accuracy": 0.812910284463895,
+  "test_macro_f1": 0.8018178459658316,
+  "test_weighted_f1": 0.8015140389295583,
+  "val": {
+    "loss": 0.9039294774419913,
+    "accuracy": 0.9478908188585607,
+    "macro_f1": 0.9466245877034679,
+    "weighted_f1": 0.9467278845636982
+  },
+  "test": {
+    "loss": 1.3484375401190125,
+    "accuracy": 0.812910284463895,
+    "macro_f1": 0.8018178459658316,
+    "weighted_f1": 0.8015140389295583
+  },
+  "epochs_run": 34
+}

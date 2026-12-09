@@ -31,6 +31,28 @@ deployment/
     package.json
 ```
 
+## Pilih subjek uji (fold)
+
+Aplikasi bisa memakai bobot dari fold lain, jadi tiap peraga (ian, nadhifa, kayla, trisha) bisa dicoba. Pilihannya ada di Pengaturan, bagian **Subjek uji (fold)**.
+
+Server mencari bundle dengan urutan berikut, lalu memakai `fold` dari `deploy_meta.json` atau dari nama folder:
+
+| Letak | Arti |
+|---|---|
+| `deploy_bundle_merged/` | bundle utama (satu fold) |
+| `deploy_bundle/` | cadangan kalau yang merged tidak ada |
+| `deploy_bundles/fold_<k>/` | satu folder per fold |
+| `deploy_bundle_merged/fold_<k>/` | bentuk lain, sama saja |
+
+Isi minimal satu folder fold: `model_*.pth`, `deploy_meta.json`, `label_map.json`. Model yang tidak punya bobot di fold itu otomatis tidak muncul di pilihan algoritma. Notebook mengekspor folder ini ke `deploy_bundle/folds/fold_<k>/` untuk setiap fold yang dilatih.
+
+```bash
+# contoh: salin hasil unduhan Kaggle
+cp -r ~/Downloads/deploy_bundle/folds deployment/deploy_bundle_merged/
+```
+
+Endpoint terkait: `GET /api/folds`, `POST /api/fold {"fold": 0}`. Ganti fold melepas bobot fold lama dari GPU karena GPU 6 GB tidak cukup untuk dua set model sekaligus.
+
 `deploy_bundle/` harus berada tepat di samping `config.py`; path-nya dihitung dari lokasi
 `config.py`, bukan dari folder kerja.
 

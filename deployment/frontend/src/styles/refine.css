@@ -308,6 +308,14 @@
     gap: 8px;
   }
 
+  .fold-picker__label {
+    display: none;
+  }
+
+  .fold-picker__select {
+    max-width: 150px;
+  }
+
   .wordmark,
   .model-badge {
     min-height: 44px;
@@ -388,7 +396,7 @@
   max-width: 1440px;
   min-height: 56px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
 }
@@ -405,11 +413,50 @@
   align-items: center;
   justify-content: center;
   justify-self: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .masthead__meta {
   justify-self: end;
+}
+
+.fold-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fold-picker__label {
+  color: var(--ink-3);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fold-picker__select {
+  height: 32px;
+  max-width: 210px;
+  padding: 0 8px;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.fold-picker__select:hover:not(:disabled) {
+  border-color: var(--ink-2);
+}
+
+.fold-picker__select:disabled {
+  cursor: progress;
+  opacity: 0.6;
 }
 
 .mode-switch--inline button {

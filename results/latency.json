@@ -1,0 +1,32 @@
+{
+  "r3d_18": {
+    "device": "cuda",
+    "milliseconds_per_video": 59.43,
+    "videos_per_second": 16.827
+  },
+  "cnn_bilstm": {
+    "device": "cuda",
+    "milliseconds_per_video": 16.376,
+    "videos_per_second": 61.065
+  },
+  "video_swin": {
+    "device": "cuda",
+    "milliseconds_per_video": 74.965,
+    "videos_per_second": 13.339
+  },
+  "bilstm_ctc": {
+    "device": "cuda",
+    "milliseconds_per_video": 0.362,
+    "videos_per_second": 2764.706
+  },
+  "stark": {
+    "device": "cuda",
+    "milliseconds_per_video": 0.909,
+    "videos_per_second": 1100.579
+  },
+  "slgtformer": {
+    "device": "cuda",
+    "milliseconds_per_video": 1.281,
+    "videos_per_second": 780.501
+  }
+}

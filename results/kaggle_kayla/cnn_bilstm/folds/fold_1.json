@@ -1,0 +1,30 @@
+{
+  "model": "CNN_BiLSTM",
+  "fold": 1,
+  "seed": 42,
+  "mode": "frame",
+  "kind": "cls",
+  "status": "done",
+  "split_hash": "b4ae3bbd049548c36d42c030408ddcc0",
+  "params": 14402543,
+  "inference_ms": 14.348709287514794,
+  "best_val_macro_f1": 0.9728168460366602,
+  "val_accuracy": 0.9727047146401985,
+  "val_macro_f1": 0.9728168460366602,
+  "test_accuracy": 0.612691466083151,
+  "test_macro_f1": 0.6158644553481494,
+  "test_weighted_f1": 0.6156032958435133,
+  "val": {
+    "loss": 0.8108366902353746,
+    "accuracy": 0.9727047146401985,
+    "macro_f1": 0.9728168460366602,
+    "weighted_f1": 0.9724057260360066
+  },
+  "test": {
+    "loss": 1.98420536387671,
+    "accuracy": 0.612691466083151,
+    "macro_f1": 0.6158644553481494,
+    "weighted_f1": 0.6156032958435133
+  },
+  "epochs_run": 20
+}

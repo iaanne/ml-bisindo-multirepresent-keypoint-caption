@@ -1,0 +1,108 @@
+{
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "adik",
+    "bapak",
+    "belajar",
+    "halo",
+    "ibu",
+    "kakak",
+    "maaf",
+    "makan",
+    "minum",
+    "sama sama",
+    "sekolah",
+    "selamat malam",
+    "selamat pagi",
+    "selamat siang",
+    "selamat sore",
+    "teman",
+    "terimakasih",
+    "tidak",
+    "tolong",
+    "ya"
+  ],
+  "num_classes": 46,
+  "trained_models": [
+    "3DCNN",
+    "STARK"
+  ],
+  "split_hash": "e7d18f5669a333272a4e1682e88454ac",
+  "subjects": [
+    "ian",
+    "kayla",
+    "nadhifa",
+    "trisha"
+  ],
+  "fold": 1,
+  "test_subject": "kayla",
+  "model_folds": {
+    "STARK": {
+      "fold": 1,
+      "seed": 42,
+      "test_subject": "kayla",
+      "test_macro_f1": 0.8018178459658316
+    },
+    "3DCNN": {
+      "fold": 1,
+      "seed": 42,
+      "test_subject": "kayla",
+      "test_macro_f1": 0.7728421697123704
+    }
+  },
+  "created_at": "2026-12-08 18:39:21",
+  "fusion": [
+    {
+      "fold": 0,
+      "frame_model": "3DCNN",
+      "kp_model": "STARK",
+      "alpha": 0.9500000000000001,
+      "val_macro_f1": 0.9855,
+      "test_accuracy": 0.5662,
+      "test_macro_f1": 0.5808
+    },
+    {
+      "fold": 1,
+      "frame_model": "3DCNN",
+      "kp_model": "STARK",
+      "alpha": 0.7000000000000001,
+      "val_macro_f1": 0.9878,
+      "test_accuracy": 0.8512,
+      "test_macro_f1": 0.8466
+    },
+    {
+      "fold": 3,
+      "frame_model": "3DCNN",
+      "kp_model": "STARK",
+      "alpha": 0.9500000000000001,
+      "val_macro_f1": 0.9867,
+      "test_accuracy": 0.817,
+      "test_macro_f1": 0.8108
+    }
+  ]
+}

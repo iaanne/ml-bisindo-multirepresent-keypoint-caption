@@ -1,6 +1,8 @@
 import type { MouseEvent, ReactNode } from "react";
 import type { CameraView, Settings } from "../lib/contract";
+import type { ModelCatalog } from "../hooks/useModelCatalog";
 import { GearIcon } from "../components/Icons";
+import { FoldPicker } from "../components/instrument/FoldPicker";
 import { ModelBadge } from "../components/instrument/ModelBadge";
 import { StatusDot } from "../components/instrument/StatusDot";
 import type { StatusTone } from "../components/instrument/StatusDot";
@@ -13,6 +15,7 @@ interface AppShellProps {
   settings: Settings;
   statusTone: StatusTone;
   statusLabel: string;
+  catalog: ModelCatalog;
   onOpenSettings: (event: MouseEvent<HTMLButtonElement>) => void;
   children: ReactNode;
 }
@@ -24,6 +27,7 @@ export function AppShell({
   settings,
   statusTone,
   statusLabel,
+  catalog,
   onOpenSettings,
   children,
 }: AppShellProps) {
@@ -82,6 +86,8 @@ export function AppShell({
           </nav>
 
           <div className="masthead__meta">
+            <FoldPicker catalog={catalog} />
+
             {route === "realtime" ? (
               <StatusDot tone={statusTone}>{statusLabel}</StatusDot>
             ) : null}

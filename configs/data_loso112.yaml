@@ -1,0 +1,45 @@
+seed: 42
+num_frames: 16
+image_size: 112
+classes:
+- A
+- B
+- C
+- D
+- E
+- F
+- G
+- H
+- I
+- J
+- K
+- L
+- M
+- N
+- O
+- P
+- Q
+- R
+- S
+- T
+- U
+- V
+- W
+- X
+- Y
+- Z
+paths:
+  raw_videos: dataset_bisindo/nadhifa_staged
+  raw_videos_fixed: dataset_bisindo/raw_videos_fixed
+  manifest: data/manifest_loso112.csv
+  quality_report: data/quality_report_loso112.csv
+  review: results_loso112/review
+  frames: data/cache_loso112/frames
+  keypoints: data/cache_loso112/keypoints
+  splits: data/splits_loso112
+  results: results_loso112
+keypoint:
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  min_detection_rate: 0.5

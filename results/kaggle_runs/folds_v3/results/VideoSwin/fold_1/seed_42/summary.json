@@ -1,0 +1,30 @@
+{
+  "model": "VideoSwin",
+  "fold": 1,
+  "seed": 42,
+  "mode": "frame",
+  "kind": "cls",
+  "status": "done",
+  "split_hash": "e7d18f5669a333272a4e1682e88454ac",
+  "params": 27885844,
+  "inference_ms": 64.90198911249081,
+  "best_val_macro_f1": 0.9897086866783328,
+  "val_accuracy": 0.9900744416873449,
+  "val_macro_f1": 0.9897086866783328,
+  "test_accuracy": 0.7133479212253829,
+  "test_macro_f1": 0.6985772258545937,
+  "test_weighted_f1": 0.6986873771086388,
+  "val": {
+    "loss": 0.7571365294917938,
+    "accuracy": 0.9900744416873449,
+    "macro_f1": 0.9897086866783328,
+    "weighted_f1": 0.9900493461064718
+  },
+  "test": {
+    "loss": 1.6386936655190634,
+    "accuracy": 0.7133479212253829,
+    "macro_f1": 0.6985772258545937,
+    "weighted_f1": 0.6986873771086388
+  },
+  "epochs_run": 12
+}

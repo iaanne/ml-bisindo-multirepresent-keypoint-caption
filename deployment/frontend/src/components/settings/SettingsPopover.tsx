@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Camera } from "../../hooks/useCamera";
 import type { Mode, Settings } from "../../lib/contract";
 import { pct } from "../../lib/format";
-import { FRAME_MODELS, KEYPOINT_MODELS } from "../../lib/mock";
+import type { ModelCatalog } from "../../hooks/useModelCatalog";
 import { CloseIcon } from "../Icons";
 
 interface SettingsPopoverProps {
@@ -16,6 +16,7 @@ interface SettingsPopoverProps {
   onToggleDemoMode: (value: boolean) => void;
   onStall: () => void;
   onResetDemo: () => void;
+  catalog: ModelCatalog;
 }
 
 const MODES: Array<{ value: Mode; label: string }> = [
@@ -35,6 +36,7 @@ export function SettingsPopover({
   onToggleDemoMode,
   onStall,
   onResetDemo,
+  catalog,
 }: SettingsPopoverProps) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -124,6 +126,33 @@ export function SettingsPopover({
         </div>
 
         <div className="field">
+          <label className="field__label" htmlFor="fold-select">
+            Subjek uji (fold)
+          </label>
+          <select
+            id="fold-select"
+            value={catalog.fold}
+            disabled={catalog.switching || catalog.folds.length === 0}
+            onChange={(event) => void catalog.selectFold(Number(event.target.value))}
+          >
+            {catalog.folds.length === 0 ? (
+              <option value={catalog.fold}>{catalog.subject ?? "—"} (fold {catalog.fold})</option>
+            ) : (
+              catalog.folds.map((item) => (
+                <option key={item.fold} value={item.fold} disabled={!item.available}>
+                  {item.subject ?? "?"} · fold {item.fold} ·{" "}
+                  {item.available ? `${item.model_count} model` : "bobot belum ada"}
+                </option>
+              ))
+            )}
+          </select>
+          <span className="field__hint">
+            Bobot model yang dipakai berasal dari fold itu, yaitu model yang tidak pernah melihat
+            peraga tersebut saat latihan. Satu fold hanya tersedia kalau bobotnya ada di bundle.
+          </span>
+        </div>
+
+        <div className="field">
           <span className="field__label">Mode</span>
           <div className="mode-switch" role="group" aria-label="Mode prediksi">
             {MODES.map((mode) => (
@@ -149,7 +178,7 @@ export function SettingsPopover({
               value={settings.frameModel}
               onChange={(event) => onUpdate("frameModel", event.target.value)}
             >
-              {FRAME_MODELS.map((model) => (
+              {catalog.frame.map((model) => (
                 <option key={model} value={model}>
                   {model}
                 </option>
@@ -166,7 +195,7 @@ export function SettingsPopover({
               value={settings.keypointModel}
               onChange={(event) => onUpdate("keypointModel", event.target.value)}
             >
-              {KEYPOINT_MODELS.map((model) => (
+              {catalog.keypoint.map((model) => (
                 <option key={model} value={model}>
                   {model}
                 </option>
@@ -177,7 +206,9 @@ export function SettingsPopover({
           <div className="field">
             <span className="field__label">Model Fusion</span>
             <span className="field__hint">
-              Gabungan 2 model terbaik: CNN_BiLSTM (frame) + STARK (keypoint).
+              Gabungan 2 model terbaik di fold ini: {catalog.fusionFrame ?? catalog.frame[0] ?? "—"}{" "}
+              (frame) + {catalog.fusionKeypoint ?? catalog.keypoint[0] ?? "—"} (keypoint).
+              Pasangannya bisa beda untuk tiap subjek.
             </span>
           </div>
         )}

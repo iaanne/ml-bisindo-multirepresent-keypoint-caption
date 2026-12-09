@@ -1,0 +1,30 @@
+{
+  "model": "3DCNN",
+  "fold": 1,
+  "seed": 42,
+  "mode": "frame",
+  "kind": "cls",
+  "status": "done",
+  "split_hash": "b4ae3bbd049548c36d42c030408ddcc0",
+  "params": 33189870,
+  "inference_ms": 173.20412651247352,
+  "best_val_macro_f1": 0.9877052766186567,
+  "val_accuracy": 0.9875930521091811,
+  "val_macro_f1": 0.9877052766186567,
+  "test_accuracy": 0.7385120350109409,
+  "test_macro_f1": 0.7466415216363174,
+  "test_weighted_f1": 0.7469203434542587,
+  "val": {
+    "loss": 0.8121926147056276,
+    "accuracy": 0.9875930521091811,
+    "macro_f1": 0.9877052766186567,
+    "weighted_f1": 0.9875156527283763
+  },
+  "test": {
+    "loss": 1.9220236615487731,
+    "accuracy": 0.7385120350109409,
+    "macro_f1": 0.7466415216363174,
+    "weighted_f1": 0.7469203434542587
+  },
+  "epochs_run": 12
+}

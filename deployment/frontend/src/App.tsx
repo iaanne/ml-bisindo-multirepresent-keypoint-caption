@@ -5,6 +5,7 @@ import type { CameraView, Mode } from "./lib/contract";
 import { useCamera } from "./hooks/useCamera";
 import { useSession } from "./hooks/useSession";
 import { useSignStream } from "./hooks/useSignStream";
+import { useModelCatalog } from "./hooks/useModelCatalog";
 import { CameraPlate } from "./components/camera/CameraPlate";
 import { FullscreenStage } from "./components/camera/FullscreenStage";
 import { CurrentEntry } from "./components/sign/CurrentEntry";
@@ -29,6 +30,7 @@ export default function App() {
   const route = useRoute();
   const session = useSession();
   const camera = useCamera();
+  const catalog = useModelCatalog();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [cameraView, setCameraView] = useState<CameraView>("default");
@@ -49,9 +51,10 @@ export default function App() {
     if (mode === session.settings.mode) return;
     session.changeMode(mode);
     if (mode === "fusion") {
-      // Fusion selalu menggabungkan pasangan 2 model terbaik, bukan pilihan bebas.
-      session.update("frameModel", "CNN_BiLSTM");
-      session.update("keypointModel", "STARK");
+      // Pasangan fusi mengikuti fold aktif, karena model terbaik bisa beda per subjek.
+      const { fusionFrame, fusionKeypoint } = catalog;
+      if (fusionFrame) session.update("frameModel", fusionFrame);
+      if (fusionKeypoint) session.update("keypointModel", fusionKeypoint);
     }
     stream.reset();
   };
@@ -59,6 +62,42 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = session.settings.theme;
   }, [session.settings.theme]);
+
+  // Ganti fold berarti ganti bobot model: buffer lama tidak relevan lagi.
+  useEffect(() => {
+    stream.reset();
+  }, [catalog.fold, stream.reset]);
+
+  // Saat fold berganti, fusion ikut pasangan terbaik fold itu.
+  useEffect(() => {
+    if (!catalog.ready || session.settings.mode !== "fusion") return;
+    if (catalog.fusionFrame && catalog.fusionFrame !== session.settings.frameModel) {
+      session.update("frameModel", catalog.fusionFrame);
+    }
+    if (catalog.fusionKeypoint && catalog.fusionKeypoint !== session.settings.keypointModel) {
+      session.update("keypointModel", catalog.fusionKeypoint);
+    }
+  }, [
+    catalog.ready,
+    catalog.fusionFrame,
+    catalog.fusionKeypoint,
+    session.settings.mode,
+    session.settings.frameModel,
+    session.settings.keypointModel,
+    session.update,
+  ]);
+
+  // Kalau model terpilih tidak ada di bundle, pindah ke model terpasang pertama.
+  useEffect(() => {
+    if (!catalog.ready) return;
+    const { frameModel, keypointModel } = session.settings;
+    if (catalog.frame.length && !catalog.frame.includes(frameModel)) {
+      session.update("frameModel", catalog.frame[0]);
+    }
+    if (catalog.keypoint.length && !catalog.keypoint.includes(keypointModel)) {
+      session.update("keypointModel", catalog.keypoint[0]);
+    }
+  }, [catalog.ready, catalog.frame, catalog.keypoint, session.settings, session.update]);
 
   useEffect(() => {
     setSettingsOpen(false);
@@ -151,10 +190,11 @@ export default function App() {
         settings={session.settings}
         statusTone={statusTone}
         statusLabel={statusLabel}
+        catalog={catalog}
         onOpenSettings={() => setSettingsOpen(true)}
       >
         {route === "model" ? (
-          <ModelTable />
+          <ModelTable fold={catalog.fold} />
         ) : route === "isyarat" ? (
           <SignDirectoryPage currentLabel={currentLabel} />
         ) : route === "metodologi" ? (
@@ -163,6 +203,7 @@ export default function App() {
           <FullscreenStage
             camera={camera}
             settings={session.settings}
+            catalog={catalog}
             state={stream.state}
             prediction={stream.prediction}
             buffer={stream.buffer}
@@ -204,6 +245,7 @@ export default function App() {
                   <CameraPlate
                     camera={camera}
                     settings={session.settings}
+                    catalog={catalog}
                     onModeChange={changeMode}
                     onUpdateSetting={session.update}
                     state={stream.state}
@@ -235,7 +277,11 @@ export default function App() {
                 </div>
                 <div className="vrule" aria-hidden="true" />
                 <div className="cell cell--right">
-                  <InstrumentStrip prediction={stream.prediction} />
+                  <InstrumentStrip
+                    prediction={stream.prediction}
+                    fold={catalog.fold}
+                    subject={catalog.subject}
+                  />
                 </div>
               </div>
             </div>
@@ -263,6 +309,7 @@ export default function App() {
         onToggleDemoMode={setDemoMode}
         onStall={() => stream.stall(3600)}
         onResetDemo={stream.reset}
+        catalog={catalog}
       />
     </>
   );

@@ -127,6 +127,18 @@ export function useCamera(): Camera {
     };
   }, []);
 
+  // Saat elemen <video> berganti (mis. masuk/keluar layar penuh), pasang ulang
+  // stream yang sudah berjalan. Tanpa ini elemen baru tampil hitam.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && streamRef.current && video.srcObject !== streamRef.current) {
+      video.srcObject = streamRef.current;
+      void video.play().catch(() => {
+        /* autoplay bisa ditahan browser */
+      });
+    }
+  });
+
   return {
     videoRef,
     active,

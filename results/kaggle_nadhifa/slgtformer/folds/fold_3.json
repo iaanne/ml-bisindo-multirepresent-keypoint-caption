@@ -1,0 +1,30 @@
+{
+  "model": "SLGTformer",
+  "fold": 3,
+  "seed": 42,
+  "mode": "keypoint",
+  "kind": "cls",
+  "status": "done",
+  "split_hash": "984f314c45222e237bc815d84e7e7a83",
+  "params": 200494,
+  "inference_ms": 0.2035519437441735,
+  "best_val_macro_f1": 0.728725936827194,
+  "val_accuracy": 0.7419354838709677,
+  "val_macro_f1": 0.728725936827194,
+  "test_accuracy": 0.5479302832244008,
+  "test_macro_f1": 0.5282637727932097,
+  "test_weighted_f1": 0.5283569548032732,
+  "val": {
+    "loss": 1.484642755600714,
+    "accuracy": 0.7419354838709677,
+    "macro_f1": 0.728725936827194,
+    "weighted_f1": 0.7309159559329822
+  },
+  "test": {
+    "loss": 2.046002387481058,
+    "accuracy": 0.5479302832244008,
+    "macro_f1": 0.5282637727932097,
+    "weighted_f1": 0.5283569548032732
+  },
+  "epochs_run": 40
+}

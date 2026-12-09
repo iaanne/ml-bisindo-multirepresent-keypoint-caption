@@ -3,6 +3,9 @@ import { milliseconds } from "../../lib/format";
 
 interface InstrumentStripProps {
   prediction: Prediction;
+  /** Fold aktif dari backend, dipakai saat stream belum pernah mengirim data. */
+  fold?: number;
+  subject?: string | null;
 }
 
 const STAGES = [
@@ -12,8 +15,10 @@ const STAGES = [
   { key: "total", label: "total" },
 ] as const;
 
-export function InstrumentStrip({ prediction }: InstrumentStripProps) {
+export function InstrumentStrip({ prediction, fold, subject }: InstrumentStripProps) {
   const { latency, system } = prediction;
+  const foldLabel = system.fold ?? fold ?? 0;
+  const subjectLabel = system.test_subject ?? subject ?? "—";
 
   return (
     <section aria-labelledby="instrument-heading">
@@ -46,9 +51,9 @@ export function InstrumentStrip({ prediction }: InstrumentStripProps) {
           p50 {milliseconds(latency.p50)} · p95 {milliseconds(latency.p95)}
         </span>
         <span>
-          {system.device} · {system.models_loaded} model · fold {system.fold ?? 0}
+          {system.device} · {system.models_loaded} model · fold {foldLabel}
         </span>
-        <span>subjek uji {system.test_subject ?? "ian"}</span>
+        <span>subjek uji {subjectLabel}</span>
       </div>
 
       <p className="instrument__note">
