@@ -16,3 +16,4 @@ deployment/deploy_bundle/
 __pycache__/
 *.py[cod]
 .DS_Store
+output/
